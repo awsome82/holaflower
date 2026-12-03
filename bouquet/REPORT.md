@@ -16,7 +16,13 @@
 - 조합 사진은 꽃 컷 사진을 겹쳐 만든 **합성 이미지**입니다(AI 생성 아님). 꽃 컷 16종은 저장소의 매장 사진에서 오려냈습니다(`flowers/`).
   - 레드 장미는 애프리콧 장미 사진의 색을 바꾼 것이고, 안개꽃은 코드로 그린 이미지입니다.
   - 핑크 장미·핑크 카네이션·핑크 튤립·데이지는 사용자가 참고로 보내준 꽃다발 사진에서 오렸습니다. 출처와 저작권을 확인해야 하고, AI 생성 이미지라면 실서비스 전에 매장 실물 사진으로 바꿔야 합니다.
-  - 포장지는 실제 포장지 사진의 질감을 씁니다. 흰 무광지는 매장 사진에서, 시폰은 참고 꽃다발 사진에서 따왔고, 크라프트·블랙·핑크는 흰 종이 사진의 주름·명암을 유지한 채 색만 바꿨습니다(`flowers/wrap-*.webp`). 종이 여러 장이 꽃 뒤로 펼쳐지고, 리본 아래로 모였다가 주름지며 퍼지는 구조로 그립니다.
+  - 포장지는 상업적 이용이 가능한 무료 라이선스의 실제 종이 사진으로 만들었습니다(`flowers/wrap-*.webp`). 조명 얼룩만 평탄하게 고르고 주름·결은 그대로 살렸습니다. 종이 여러 장이 꽃 뒤로 펼쳐지고, 리본 아래로 모였다가 주름지며 퍼지는 구조로 그립니다.
+    - 크라프트: [구겨진 갈색 종이](https://www.photos-public-domain.com/2012/01/29/crumpled-brown-paper-texture/) (퍼블릭 도메인)
+    - 화이트: [흰 구김 종이](https://unsplash.com/photos/a-white-crumpled-paper-background-with-visible-texture-cGA88YXR2og) (Unsplash 라이선스), 아이보리 쪽으로 색 보정
+    - 블랙: [검은 구김 종이](https://unsplash.com/photos/a-black-crumpled-paper-background-with-a-black-background-Ya-IIca3PjM) (Unsplash 라이선스)
+    - 핑크: [파스텔 구김 종이](https://www.pexels.com/photo/crumpled-blank-peach-paper-8823512/) (Pexels 라이선스), 로즈 핑크 쪽으로 색 보정
+    - 핑크 시폰: [구겨진 핑크 티슈 종이](https://unsplash.com/photos/a-close-up-of-a-pink-paper-texture-5BRFnYjxccI) (Unsplash 라이선스)를 파스텔로 밝히고 반투명하게 처리. 흰 시폰은 위 흰 종이 사진을 반투명하게 처리
+    - 실제 판매용으로는 매장에서 쓰는 포장지를 직접 찍어 바꾸는 편이 가장 정확합니다.
   - 같은 꽃은 사진 2~3장을 번갈아 쓰고 좌우를 뒤집어 반복이 덜 보이게 했습니다. 포장은 크라프트·화이트·블랙·핑크 종이와 핑크 시폰(겹겹의 반투명 포장, +2,000원) 중에서 고르고, 메시지 카드를 넣을 수 있습니다.
   - 라넌큘러스·수국·핑크/화이트 튤립·헬레보루스·유칼립투스는 `seocho-flower-bouquet.png`에서 오렸습니다. 이 이미지에는 AI 생성 도구 표시(오른쪽 아래 별 모양)가 있으니, 실서비스 전에는 실제 매장 사진으로 바꿔야 합니다.
 - 결제, 알림(카톡), 로그인이 없습니다.
