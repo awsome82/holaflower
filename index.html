@@ -1,534 +1,1024 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>꽃마을에 난향가득 | 서초동 감성 꽃집</title>
-    <meta name="description" content="서초역, 사랑의교회 인근 감각적인 꽃집. 꽃다발, 동양난, 화환, 개업화분 전문.">
-    <meta name="theme-color" content="#17110d">
-    <link rel="canonical" href="https://awsome82.github.io/holaflower/">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>꽃마을에... 난향가득 | 서초동 꽃집</title>
+<meta name="description" content="서울 서초구 서초동, 서초역·사랑의교회 인근 꽃집 꽃마을에 난향가득. 꽃다발, 동양난, 플라워 바스켓, 웨딩·성전 꽃꽂이 및 당일 예약·픽업·배달.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="꽃마을에... 난향가득 | 서초동 꽃집">
+<meta property="og:description" content="서초역·사랑의교회 인근. 매일 아침 들여온 꽃으로 꽃다발과 동양난을 만듭니다. 당일 예약·픽업·배달 가능.">
+<meta property="og:image" content="https://awsome82.github.io/holaflower/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://awsome82.github.io/holaflower/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Brush+Script&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5efe2;
+    --paper-deep: #ebe2cf;
+    --ink: #1e1c1a;
+    --ink-soft: #575149;
+    --ink-line: rgba(30, 28, 26, 0.14);
+    --seal: #a9382b;
+    --seal-ink: #fdf9f2;
+    --sign-bg: #2b180b;
+    --sign-glow: #8c4a19;
+    --sign-text: #f7e3b5;
+    --orchid: #5f714d;
+    --brush: "Nanum Pen Script", "Nanum Brush Script", cursive;
+    --serif: "Gowun Batang", "Noto Serif KR", serif;
+    --sans: "Gowun Dodum", "Noto Sans KR", system-ui, sans-serif;
+    --wrap: min(1160px, calc(100% - clamp(32px, 6vw, 96px)));
+  }
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="ko_KR">
-    <meta property="og:title" content="꽃마을에 난향가득 | 서초동 감성 꽃집">
-    <meta property="og:description" content="서초역·사랑의교회 인근. 꽃다발, 동양난, 화환, 개업화분 전문. 당일 예약·픽업·배달 가능.">
-    <meta property="og:url" content="https://awsome82.github.io/holaflower/">
-    <meta property="og:image" content="https://awsome82.github.io/holaflower/images/og.jpg">
-    <meta name="twitter:card" content="summary_large_image">
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Florist",
-      "name": "꽃마을에 난향가득",
-      "description": "서초역, 사랑의교회 인근 꽃집. 꽃다발, 동양난, 화환, 개업화분.",
-      "telephone": "+82-507-1485-4011",
-      "url": "https://awsome82.github.io/holaflower/",
-      "image": "https://awsome82.github.io/holaflower/images/og.jpg",
-      "address": { "@type": "PostalAddress", "addressLocality": "서초구", "addressRegion": "서울", "addressCountry": "KR" },
-      "sameAs": ["https://www.instagram.com/flowervillage_/", "https://naver.me/Fmfa6W2y"]
-    }
-    </script>
+  /* 한지 질감 오버레이 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 90;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
 
-    <style>
-        /* 컨셉: 밤의 꽃집. 간판 불빛(앰버)이 어두운 거리를 비추고, 꽃 색이 그 위에 올라온다. */
-        :root {
-            --bg: #17110d;          /* 밤거리 에스프레소 */
-            --bg-2: #211812;        /* 간판 갈색 */
-            --line: rgba(243, 231, 211, .14);
-            --fg: #f3e7d3;          /* 따뜻한 크림 */
-            --fg-dim: #b9a98f;
-            --amber: #f0a948;       /* 간판 조명 */
-            --peach: #f2a98b;       /* 리시안셔스 */
-            --magenta: #c2457f;     /* 칼라 */
-            --leaf: #7d9a68;
-            --pen: "Nanum Pen Script", "Gowun Batang", cursive;
-            --serif: "Gowun Batang", "Noto Serif KR", serif;
-            --sans: "Gowun Dodum", "Noto Sans KR", system-ui, sans-serif;
-            --gutter: clamp(20px, 5vw, 64px);
-        }
+  .wrap { width: var(--wrap); margin-inline: auto; }
 
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--fg);
-            font-family: var(--sans);
-            font-size: 17px;
-            line-height: 1.75;
-            -webkit-font-smoothing: antialiased;
-        }
-        img { max-width: 100%; display: block; }
-        a { color: inherit; text-decoration: none; }
-        h1, h2, h3, p { margin: 0; }
-        h1, h2, h3 { text-wrap: balance; font-family: var(--serif); font-weight: 700; line-height: 1.25; }
-        :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  /* ---------- 상단 네비게이션 ---------- */
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    transition: background 0.4s ease, border-color 0.4s ease;
+    border-bottom: 1px solid transparent;
+  }
+  .nav.scrolled {
+    background: rgba(245, 239, 226, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom-color: var(--ink-line);
+  }
+  .nav__in {
+    width: var(--wrap);
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    color: var(--ink);
+    font-family: var(--brush);
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+  .brand small {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--seal);
+    letter-spacing: 0.02em;
+  }
+  .seal-mini {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    background: var(--seal);
+    color: var(--seal-ink);
+    font-family: var(--serif);
+    font-size: 12px;
+    border-radius: 2px;
+    line-height: 1;
+  }
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 15px;
+  }
+  .nav__links a {
+    position: relative;
+    padding-block: 4px;
+  }
+  .nav__links a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav__links a:hover::after { transform: scaleX(1); }
 
-        .wrap { max-width: 1180px; margin-inline: auto; padding-inline: var(--gutter); }
-        .eyebrow { font-family: var(--sans); font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--amber); }
-        .pen { font-family: var(--pen); color: var(--amber); }
-        .sec { padding-block: clamp(72px, 11vw, 140px); }
-        .sec-head { display: grid; gap: 14px; margin-bottom: clamp(36px, 6vw, 64px); }
-        .sec-head h2 { font-size: clamp(28px, 4.4vw, 46px); }
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 46px;
+    padding: 0 22px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.28s ease, color 0.28s ease, border-color 0.28s ease, transform 0.22s ease, box-shadow 0.28s ease;
+  }
+  .btn svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(30, 28, 26, 0.12); }
+  .btn:hover svg { transform: translateX(2px) scale(1.06); }
+  .btn--ink {
+    background: linear-gradient(135deg, #2b180b 0%, #1e1c1a 100%);
+    color: var(--sign-text);
+    border-color: #2b180b;
+  }
+  .btn--ink:hover { background: var(--seal); border-color: var(--seal); color: var(--seal-ink); }
+  .btn--paper {
+    background: rgba(245, 239, 226, 0.9);
+    color: var(--ink);
+    border-color: rgba(30, 28, 26, 0.32);
+    backdrop-filter: blur(6px);
+  }
+  .btn--paper:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
-        /* ---------- 네비게이션 ---------- */
-        .nav {
-            position: fixed; inset: 0 0 auto 0; z-index: 50;
-            transition: background .3s, box-shadow .3s;
-        }
-        .nav.solid { background: rgba(23, 17, 13, .92); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); }
-        .nav-in { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-        .logo { font-family: var(--pen); font-size: 30px; line-height: 1; color: var(--fg); }
-        .logo em { font-style: normal; color: var(--amber); }
-        .menu { display: flex; align-items: center; gap: 32px; font-size: 15px; }
-        .menu a:not(.btn):hover { color: var(--amber); }
-        .btn {
-            display: inline-flex; align-items: center; gap: 8px; justify-content: center;
-            padding: 12px 24px; border-radius: 999px; font-weight: 700; font-size: 15px;
-            font-family: var(--sans); border: 1px solid transparent; cursor: pointer;
-            transition: transform .2s, background .2s, color .2s;
-        }
-        .btn:hover { transform: translateY(-2px); }
-        .btn-amber { background: var(--amber); color: #2a1a05; }
-        .btn-amber:hover { background: #ffc06a; }
-        .btn-ghost { border-color: rgba(243, 231, 211, .45); color: var(--fg); background: transparent; }
-        .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
-        .btn-kakao { background: #fee500; color: #2a2300; }
-        .burger { display: none; background: none; border: 0; color: var(--fg); font-size: 24px; cursor: pointer; padding: 8px; }
-        .drawer { display: none; background: var(--bg); border-top: 1px solid var(--line); padding: 8px var(--gutter) 24px; }
-        .drawer.open { display: grid; gap: 4px; }
-        .drawer a { padding: 14px 4px; border-bottom: 1px solid var(--line); }
-        .drawer .btn { margin-top: 14px; border: 0; }
+  /* ---------- 인터랙티브 수묵화 히어로 ---------- */
+  .hero {
+    position: relative;
+    height: 100svh;
+    min-height: 680px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: var(--paper);
+  }
+  .hero__painting {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .hero__painting img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+  }
 
-        /* ---------- 히어로 ---------- */
-        .hero { position: relative; min-height: min(92svh, 860px); display: flex; align-items: flex-end; overflow: hidden; }
-        .hero > .wrap { width: 100%; }
-        .hero-img { position: absolute; inset: 0; }
-        .hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; }
-        .hero-img::after {
-            content: ""; position: absolute; inset: 0;
-            background:
-                linear-gradient(to top, var(--bg) 2%, rgba(23, 17, 13, .55) 38%, rgba(23, 17, 13, .1) 70%),
-                linear-gradient(to right, rgba(23, 17, 13, .75), rgba(23, 17, 13, 0) 60%);
-        }
-        .hero-copy { position: relative; padding-block: 140px 72px; max-width: 760px; }
-        .hero-copy .pen { font-size: clamp(26px, 3.4vw, 36px); display: block; margin-bottom: 8px; }
-        .hero h1 { font-size: clamp(36px, 6.4vw, 72px); letter-spacing: -.01em; }
-        .hero h1 span { color: var(--amber); }
-        .hero p.lead { margin-top: 22px; color: #e3d5bd; max-width: 34em; font-size: clamp(16px, 1.6vw, 19px); }
-        .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-        .hours { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 30px; font-size: 14px; color: var(--fg-dim); }
-        .hours i { color: var(--amber); margin-right: 8px; }
+  /* 수묵 안개 그라데이션 (하단 텍스트 가독성 + 한지 연결) */
+  .hero__mist {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      linear-gradient(to top, var(--paper) 0%, rgba(245, 239, 226, 0.86) 24%, rgba(245, 239, 226, 0.15) 56%, rgba(245, 239, 226, 0) 80%),
+      linear-gradient(to right, rgba(245, 239, 226, 0.72) 0%, rgba(245, 239, 226, 0) 52%);
+  }
 
-        /* ---------- 소개 ---------- */
-        .about { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
-        .about .sec-head { position: sticky; top: 110px; margin: 0; }
-        .about .sec-head .pen { font-size: 28px; }
-        .about-list { display: grid; }
-        .about-item { display: grid; grid-template-columns: 52px 1fr; gap: 20px; padding-block: 30px; border-top: 1px solid var(--line); }
-        .about-item:last-child { border-bottom: 1px solid var(--line); }
-        .about-item i { font-size: 24px; color: var(--peach); margin-top: 4px; }
-        .about-item h3 { font-size: 22px; margin-bottom: 8px; }
-        .about-item p { color: var(--fg-dim); }
+  /* 꽃잎 & 먹물 번짐 인터랙티브 캔버스 */
+  #ink-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: auto;
+    cursor: crosshair;
+  }
 
-        /* ---------- 갤러리 ---------- */
-        .gallery { background: var(--bg-2); }
-        .gal-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
-        .gal-head .note { color: var(--fg-dim); font-size: 14px; }
-        .gal-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; align-items: start; }
-        .tile { position: relative; overflow: hidden; border-radius: 4px; background: #000; margin: 0; }
-        .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
-        .tile:hover img { transform: scale(1.06); }
-        .tile figcaption {
-            position: absolute; inset: auto 0 0 0; padding: 56px 20px 18px;
-            background: linear-gradient(to top, rgba(14, 9, 6, .88), transparent);
-        }
-        .tile h3 { font-size: 20px; }
-        .tile p { font-size: 14px; color: var(--peach); margin-top: 2px; }
-        .t1 { grid-column: 1 / span 5; aspect-ratio: 4 / 5; }
-        .t2 { grid-column: 6 / span 4; aspect-ratio: 4 / 5; margin-top: 56px; }
-        .t3 { grid-column: 10 / span 3; aspect-ratio: 3 / 4; }
-        .t4 { grid-column: 4 / span 6; aspect-ratio: 16 / 10; }
-        .more { margin-top: 44px; }
-        .more a { display: inline-flex; gap: 10px; align-items: center; color: var(--amber); border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+  .hero__content {
+    position: relative;
+    z-index: 4;
+    width: var(--wrap);
+    margin-inline: auto;
+    padding-bottom: clamp(44px, 7vh, 84px);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 32px;
+    pointer-events: none;
+  }
+  .hero__copy { max-width: 620px; pointer-events: auto; }
+  .hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--brush);
+    font-size: 24px;
+    letter-spacing: 0.04em;
+    color: var(--seal);
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-size: clamp(34px, 4.8vw, 58px);
+    line-height: 1.22;
+    margin-bottom: 16px;
+  }
+  .hero__lead {
+    font-size: clamp(16px, 1.5vw, 18px);
+    color: var(--ink-soft);
+    max-width: 36em;
+    margin-bottom: 28px;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
 
-        /* ---------- 주문 방법 ---------- */
-        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); counter-reset: s; }
-        .step { position: relative; padding-top: 24px; border-top: 2px solid var(--amber); }
-        .step::before { counter-increment: s; content: counter(s); font-family: var(--pen); font-size: 54px; line-height: 1; color: var(--amber); display: block; margin-bottom: 8px; }
-        .step h3 { font-size: 21px; margin-bottom: 8px; }
-        .step p { color: var(--fg-dim); font-size: 15.5px; }
+  /* 세로 낙관 & 화폭 안내 */
+  .hero__aside {
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+  }
+  .vertical-poem {
+    writing-mode: vertical-rl;
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: 0.22em;
+    color: var(--ink-soft);
+    background: rgba(245, 239, 226, 0.78);
+    padding: 16px 10px;
+    border: 1px solid var(--ink-line);
+  }
+  .seal-stamp {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--seal);
+    color: var(--seal);
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1.1;
+    text-align: center;
+    background: rgba(245, 239, 226, 0.88);
+    transform: rotate(-3deg);
+  }
+  .canvas-hint {
+    font-size: 12px;
+    color: var(--ink-soft);
+    background: rgba(245, 239, 226, 0.82);
+    padding: 6px 12px;
+    border: 1px solid var(--ink-line);
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .motion-toggle {
+    background: none;
+    border: 0;
+    color: var(--seal);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: underline;
+  }
 
-        /* ---------- 리뷰 ---------- */
-        .reviews { background: var(--bg-2); }
-        .rev-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(24px, 5vw, 72px); }
-        .rev-main blockquote { margin: 0; font-family: var(--serif); font-size: clamp(22px, 2.9vw, 32px); line-height: 1.55; position: relative; padding-top: 44px; }
-        .rev-main blockquote::before { content: "“"; position: absolute; top: -14px; left: -4px; font-size: 96px; line-height: 1; color: var(--magenta); font-family: var(--serif); }
-        .rev-side { display: grid; gap: 28px; align-content: start; }
-        .rev-side blockquote { margin: 0; color: #dccfb6; padding-left: 20px; border-left: 2px solid var(--line); }
-        .who { margin-top: 18px; font-size: 14px; color: var(--fg-dim); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-        .stars { color: var(--amber); letter-spacing: 2px; font-size: 13px; }
+  /* ---------- 수묵 섹션 공통 & 등장 ---------- */
+  .sec { padding-block: clamp(72px, 10vw, 128px); }
+  .sec--tinted { background: var(--paper-deep); }
+  .sec__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: clamp(32px, 5vw, 56px);
+  }
+  .sec__head h2 { font-size: clamp(26px, 3.4vw, 40px); }
+  .sec__sub { color: var(--ink-soft); margin-top: 8px; max-width: 42em; }
 
-        /* ---------- 오시는 길 ---------- */
-        .contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 80px); align-items: stretch; }
-        .contact > * { min-width: 0; }
-        .contact h2 { font-size: clamp(30px, 4.6vw, 48px); }
-        .info { display: grid; gap: 0; margin: 32px 0 0; padding: 0; }
-        .info li { list-style: none; display: grid; grid-template-columns: 28px 1fr; gap: 14px; padding-block: 18px; border-top: 1px solid var(--line); }
-        .info i { color: var(--amber); margin-top: 6px; }
-        .info b { display: block; font-family: var(--sans); font-size: 12px; letter-spacing: .2em; color: var(--fg-dim); font-weight: 400; }
-        .info .tel { font-family: var(--serif); font-size: 26px; font-weight: 700; }
-        .info small { color: var(--fg-dim); }
-        .contact-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-        .map { position: relative; min-height: 380px; border-radius: 4px; overflow: hidden; border: 1px solid var(--line); }
-        .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.35) contrast(1.05) brightness(.9); }
-        .map .naver { position: absolute; right: 14px; bottom: 14px; background: #03c75a; color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 14px; box-shadow: 0 6px 20px rgba(0, 0, 0, .4); }
+  .ink-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(4px);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.9s ease;
+  }
+  .ink-reveal.in {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
 
-        /* ---------- 푸터 ---------- */
-        footer { border-top: 1px solid var(--line); padding-block: 40px; color: var(--fg-dim); font-size: 14px; }
-        .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
-        .foot .logo { font-size: 28px; }
-        .foot a:hover { color: var(--amber); }
+  /* 수묵 산수 구분선 */
+  .ink-ridge {
+    width: 100%;
+    height: 56px;
+    overflow: hidden;
+    line-height: 0;
+  }
+  .ink-ridge svg { width: 100%; height: 100%; display: block; }
 
-        /* ---------- 음악 버튼 ---------- */
-        .music {
-            position: fixed; right: 20px; bottom: 20px; z-index: 50; width: 52px; height: 52px; border-radius: 50%;
-            background: var(--bg-2); color: var(--amber); border: 1px solid rgba(240, 169, 72, .5);
-            font-size: 18px; cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
-        }
-        .music.on { background: var(--amber); color: #2a1a05; }
-        .music.on i { animation: spin 3s linear infinite; }
-        @keyframes spin { to { transform: rotate(360deg); } }
+  /* ---------- 매장 안내 (Visit) ---------- */
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+  }
+  .visit-info {
+    display: grid;
+    gap: 20px;
+  }
+  .visit-row {
+    padding-top: 16px;
+    border-top: 1px solid var(--ink-line);
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 16px;
+    font-size: 15px;
+  }
+  .visit-row dt { color: var(--ink-soft); font-weight: 500; }
+  .visit-row dd { margin: 0; }
+  .scroll-frame {
+    position: relative;
+    padding: 14px;
+    background: var(--paper-deep);
+    border: 1px solid var(--ink-line);
+  }
+  .scroll-frame img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
 
-        /* ---------- 등장 애니메이션 (JS가 켜졌을 때만) ---------- */
-        .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
-        .js .reveal.in { opacity: 1; transform: none; }
+  /* ---------- 꽃과 난 갤러리 (Interactive Cards) ---------- */
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .work-card {
+    background: var(--paper);
+    border: 1px solid var(--ink-line);
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+  }
+  .work-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--ink);
+  }
+  .work-card__media {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: var(--paper-deep);
+  }
+  .work-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .work-card:hover .work-card__media img { transform: scale(1.04); }
+  .work-card__body {
+    padding: 22px 24px 26px;
+  }
+  .work-card__tag {
+    font-size: 12px;
+    color: var(--seal);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+  .work-card__body h3 {
+    font-size: 22px;
+    margin: 6px 0 8px;
+  }
+  .work-card__body p {
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
 
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .js .reveal { opacity: 1; transform: none; transition: none; }
-            .music.on i { animation: none; }
-            .tile img { transition: none; }
-        }
+  /* ---------- 꽃다발 공방 배너 섹션 ---------- */
+  .workshop-box {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+    background: var(--paper-deep);
+    border: 1px solid var(--ink-line);
+    padding: clamp(28px, 4vw, 52px);
+  }
+  .workshop-box__tag {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--seal);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .workshop-box h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    margin-bottom: 14px;
+  }
+  .workshop-box p {
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+  }
+  .workshop-box__media {
+    overflow: hidden;
+    border: 1px solid var(--ink-line);
+    background: var(--paper);
+  }
+  .workshop-box__media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
 
-        /* ---------- 반응형 ---------- */
-        @media (max-width: 900px) {
-            .menu { display: none; }
-            .burger { display: block; }
-            .about, .contact, .rev-grid { grid-template-columns: 1fr; }
-            .about .sec-head { position: static; }
-            .steps { grid-template-columns: 1fr; }
-            .gal-grid { grid-template-columns: repeat(2, 1fr); }
-            .t1, .t2, .t3, .t4 { grid-column: auto; margin-top: 0; }
-            .t4 { grid-column: 1 / -1; }
-            .t3 { aspect-ratio: 4 / 5; }
-        }
-        @media (max-width: 480px) {
-            .gal-grid { grid-template-columns: 1fr; }
-            .t4 { grid-column: auto; aspect-ratio: 4 / 5; }
-            .hero-copy { padding-block: 120px 56px; }
-        }
-    </style>
+  /* ---------- 주문 안내 & 방문 후기 ---------- */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 56px;
+  }
+  .step {
+    border-top: 2px solid var(--ink);
+    padding-top: 18px;
+  }
+  .step__num {
+    font-family: var(--serif);
+    font-size: 26px;
+    color: var(--seal);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .step h3 { font-size: 20px; margin-bottom: 8px; }
+  .step p { font-size: 15px; color: var(--ink-soft); }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    padding-top: 36px;
+    border-top: 1px solid var(--ink-line);
+  }
+  .review {
+    background: var(--paper-deep);
+    padding: 24px;
+    border: 1px solid var(--ink-line);
+  }
+  .review blockquote {
+    margin: 0 0 14px;
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .review cite {
+    font-style: normal;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- 푸터 ---------- */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding-block: 56px 40px;
+  }
+  .foot__in {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(245, 239, 226, 0.16);
+  }
+  .foot__brand { font-family: var(--serif); font-size: 26px; margin-bottom: 8px; }
+  .foot__meta { font-size: 14px; color: rgba(245, 239, 226, 0.72); }
+  .foot__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .foot__btn {
+    border: 1px solid rgba(245, 239, 226, 0.35);
+    color: var(--paper);
+    padding: 9px 16px;
+    font-size: 14px;
+    border-radius: 2px;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .foot__btn:hover { background: var(--seal); border-color: var(--seal); }
+  .foot__legal {
+    padding-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    color: rgba(245, 239, 226, 0.6);
+  }
+
+  @media (max-width: 900px) {
+    .nav__links { display: none; }
+    .hero__content { grid-template-columns: 1fr; }
+    .hero__aside { align-items: flex-start; }
+    .visit-grid, .works-grid, .workshop-box, .steps-grid, .reviews-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__painting img { animation: none; }
+    .ink-reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  }
+</style>
 </head>
-
 <body>
-    <audio id="bgm-player" loop preload="none">
-        <source src="bgm.mp3" type="audio/mp3">
-    </audio>
 
-    <header class="nav" id="navbar">
-        <div class="wrap nav-in">
-            <a href="#" class="logo">꽃마을에 <em>난향가득</em></a>
-            <nav class="menu" aria-label="주요 메뉴">
-                <a href="#about">소개</a>
-                <a href="#portfolio">갤러리</a>
-                <a href="#order">주문 방법</a>
-                <a href="#reviews">후기</a>
-                <a href="#contact">오시는 길</a>
-                <a href="tel:0507-1485-4011" class="btn btn-amber">전화 문의</a>
-            </nav>
-            <button class="burger" id="mobile-menu-btn" aria-label="메뉴 열기" aria-expanded="false"
-                aria-controls="mobile-menu"><i class="fas fa-bars"></i></button>
+<header class="nav" id="nav">
+  <div class="nav__in">
+    <a class="brand" href="#top">꽃마을에...<small>난향가득</small></a>
+    <nav class="nav__links" aria-label="주요 메뉴">
+      <a href="#visit">오시는 길</a>
+      <a href="#works">꽃과 난</a>
+      <a href="bouquet/">꽃다발 공방</a>
+      <a href="bouquet/#seller">사장님 화면</a>
+      <a href="#order">주문 안내</a>
+    </nav>
+    <a class="btn btn--ink" href="tel:0507-1485-4011">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.5 3 4 4.5 4 8a4 4 0 1 1-8 0c0-3.5 2.5-5 4-8z"/><path d="M12 15v6M9 19c1.5 0 3-.8 3-2M15 19c-1.5 0-3-.8-3-2"/></svg>
+      예약 문의하기
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 인터랙티브 움직이는 수묵화 히어로 -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__painting" id="hero-painting">
+      <img src="Gemini_Generated_Image_j711xuj711xuj711.png" alt="한지 위에 그려진 동양난과 모란, 국화, 벚꽃, 수묵 산수화" fetchpriority="high">
+    </div>
+    <div class="hero__mist" aria-hidden="true"></div>
+    <canvas id="ink-canvas" aria-label="마우스를 움직여 꽃잎을 흩날리거나 클릭하여 먹물 번짐을 볼 수 있는 수묵화 캔버스"></canvas>
+
+    <div class="hero__content">
+      <div class="hero__copy">
+        <p class="hero__eyebrow">서초역 · 사랑의교회 인근 꽃집</p>
+        <h1 id="hero-title">한 폭의 난향(蘭香),<br>일상에 번지는 꽃의 여백</h1>
+        <p class="hero__lead">매일 아침 들여온 생화와 동·서양난을 받는 분의 분위기에 맞춰 한 다발씩 정성껏 묶습니다. 당일 예약과 픽업, 서초 인근 배달이 가능합니다.</p>
+        <div class="hero__actions">
+          <a class="btn btn--ink" href="tel:0507-1485-4011">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 3.5 6.7 2 2 0 0 1 5.5 4.5z"/><path d="M15 4c2.5 0 5 2.5 5 5"/></svg>
+            전화 예약 · 0507-1485-4011
+          </a>
+          <a class="btn btn--paper" href="bouquet/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="M12 9c-2.8-1-4-3.2-3.5-5.5 1.8.3 3.2 1.4 3.5 3.2.3-1.8 1.7-2.9 3.5-3.2C16 5.8 14.8 8 12 9z"/><path d="M7 13l5 3 5-3"/><path d="M8.5 17.5h7"/></svg>
+            꽃다발 공방 체험하기
+          </a>
         </div>
-        <div class="drawer" id="mobile-menu">
-            <a href="#about">소개</a>
-            <a href="#portfolio">갤러리</a>
-            <a href="#order">주문 방법</a>
-            <a href="#reviews">후기</a>
-            <a href="#contact">오시는 길</a>
-            <a href="tel:0507-1485-4011" class="btn btn-amber">전화 문의</a>
+      </div>
+
+      <div class="hero__aside">
+        <div class="canvas-hint">
+          <span>화폭을 스치거나 클릭해 보세요</span>
+          <button class="motion-toggle" id="motion-toggle" type="button">정지</button>
         </div>
-    </header>
+      </div>
+    </div>
+  </section>
 
-    <main>
-        <!-- 히어로 -->
-        <section class="hero">
-            <div class="hero-img">
-                <img src="images/hero.webp" fetchpriority="high" alt="밤에 불이 켜진 꽃마을에 난향가득 매장 전경">
-            </div>
-            <div class="wrap">
-                <div class="hero-copy">
-                    <span class="pen">서초동 꽃집, 오늘도 불이 켜져 있어요</span>
-                    <h1>일상의 틈을 채우는<br><span>난향(蘭香)</span>을 전합니다</h1>
-                    <p class="lead">서초역과 사랑의교회 사이, 매일 아침 들여온 꽃과 식물이 머무는 곳입니다.
-                        받는 분의 분위기와 계절에 맞춰 한 다발씩 직접 디자인합니다.</p>
-                    <div class="hero-cta">
-                        <a href="tel:0507-1485-4011" class="btn btn-amber"><i class="fas fa-phone-alt"></i> 예약 문의</a>
-                        <a href="#portfolio" class="btn btn-ghost">작품 보기</a>
-                    </div>
-                    <div class="hours">
-                        <span><i class="fas fa-bolt"></i>당일 예약</span>
-                        <span><i class="fas fa-store"></i>매장 픽업</span>
-                        <span><i class="fas fa-truck"></i>배달 가능</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <!-- 수묵 산수 경계 -->
+  <div class="ink-ridge" aria-hidden="true">
+    <svg viewBox="0 0 1440 56" preserveAspectRatio="none">
+      <path d="M0,56 L0,36 Q180,8 360,30 T720,24 T1080,34 T1440,18 L1440,56 Z" fill="#ebe2cf" opacity="0.55"/>
+      <path d="M0,56 L0,44 Q240,22 480,40 T960,32 T1440,42 L1440,56 Z" fill="#ebe2cf"/>
+    </svg>
+  </div>
 
-        <!-- 소개 -->
-        <section id="about" class="sec">
-            <div class="wrap about">
-                <div class="sec-head reveal">
-                    <span class="eyebrow">Our philosophy</span>
-                    <h2>왜 '꽃마을에 난향가득'인가요?</h2>
-                    <span class="pen">꽃도, 마음도 신선하게</span>
-                </div>
-                <div class="about-list">
-                    <div class="about-item reveal">
-                        <i class="fas fa-palette"></i>
-                        <div>
-                            <h3>감각적인 색감 조합</h3>
-                            <p>"꽃 조합이 예뻐요"라는 칭찬을 가장 많이 듣습니다. 받는 분의 분위기와 계절을 고려해 가장 조화로운 한 다발을 디자인합니다.</p>
-                        </div>
-                    </div>
-                    <div class="about-item reveal">
-                        <i class="fas fa-leaf"></i>
-                        <div>
-                            <h3>최상의 신선도</h3>
-                            <p>매일 아침 엄선한 싱싱한 꽃만 사용합니다. 생명력이 느껴지는 꽃으로 마음을 오래도록 전해 드립니다.</p>
-                        </div>
-                    </div>
-                    <div class="about-item reveal">
-                        <i class="fas fa-tags"></i>
-                        <div>
-                            <h3>합리적인 가격</h3>
-                            <p>부담 없는 한 송이부터 특별한 날의 대형 꽃다발까지. 가격 거품을 빼고 그 이상의 가치를 채워 드립니다.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 갤러리 -->
-        <section id="portfolio" class="sec gallery">
-            <div class="wrap">
-                <div class="sec-head gal-head reveal">
-                    <div style="display:grid;gap:14px">
-                        <span class="eyebrow">Gallery</span>
-                        <h2>당신을 위한 꽃 추천</h2>
-                    </div>
-                    <p class="note">원하는 이미지를 캡처해서 문의해 주시면 더 정확해요.</p>
-                </div>
-                <div class="gal-grid">
-                    <figure class="tile t1 reveal">
-                        <img src="2025-12-18%20184907.jpg" alt="튤립과 칼라, 리시안셔스로 만든 핸드타이드 꽃다발" loading="lazy" decoding="async">
-                        <figcaption><h3>감성 핸드타이드</h3><p>기념일, 생일 축하 꽃다발</p></figcaption>
-                    </figure>
-                    <figure class="tile t2 reveal">
-                        <img src="2025-12-18%20185037.jpg" alt="출산·승진 축하용 플라워 바스켓" loading="lazy" decoding="async">
-                        <figcaption><h3>플라워 바스켓</h3><p>출산, 승진 축하 바구니</p></figcaption>
-                    </figure>
-                    <figure class="tile t3 reveal">
-                        <img src="2025-12-18%20185328.jpg" alt="영전 축하 리본을 단 동양란" loading="lazy" decoding="async">
-                        <figcaption><h3>동·서양난</h3><p>승진, 영전, 개업 선물</p></figcaption>
-                    </figure>
-                    <figure class="tile t4 reveal">
-                        <img src="2025-12-18%20185409.jpg" alt="웨딩·성전 꽃꽂이" loading="lazy" decoding="async">
-                        <figcaption><h3>웨딩 &amp; 성전 꽃꽂이</h3><p>사랑의교회 인근 배송 가능</p></figcaption>
-                    </figure>
-                </div>
-                <div class="more reveal">
-                    <a href="https://www.instagram.com/flowervillage_/" target="_blank" rel="noopener">
-                        <i class="fab fa-instagram"></i> 인스타그램에서 더 많은 작품 보기
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- 주문 방법 -->
-        <section id="order" class="sec">
-            <div class="wrap">
-                <div class="sec-head reveal">
-                    <span class="eyebrow">How to order</span>
-                    <h2>주문은 세 단계면 충분해요</h2>
-                </div>
-                <div class="steps">
-                    <div class="step reveal">
-                        <h3>원하는 느낌 고르기</h3>
-                        <p>인스타그램이나 갤러리에서 마음에 드는 사진을 캡처하세요. 예산과 용도만 알려주셔도 됩니다.</p>
-                    </div>
-                    <div class="step reveal">
-                        <h3>전화 또는 카톡 문의</h3>
-                        <p>받는 분, 날짜, 예산을 알려주시면 가능한 구성을 바로 안내해 드립니다. 미리 예약하면 더 정성껏 준비합니다.</p>
-                    </div>
-                    <div class="step reveal">
-                        <h3>픽업 또는 배달</h3>
-                        <p>매장 앞 잠시 주차가 가능합니다. 당일 예약, 픽업, 배달 모두 됩니다.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 후기 -->
-        <section id="reviews" class="sec reviews">
-            <div class="wrap">
-                <div class="sec-head reveal">
-                    <span class="eyebrow">Review</span>
-                    <h2>고객님들이 남겨 주신 후기</h2>
-                </div>
-                <div class="rev-grid">
-                    <div class="rev-main reveal">
-                        <blockquote>원하는 가격대 꽃다발 말씀드리니 바로 꽃 조합해서 만들어주셨어요. 꽃 하나하나 너무 싱싱하고 예쁘고 조합도 고급스러워요. 추천합니다!</blockquote>
-                        <div class="who"><span class="stars">★★★★★</span> dd277님 · 영수증 인증 방문자</div>
-                    </div>
-                    <div class="rev-side">
-                        <div class="reveal">
-                            <blockquote>가까운 곳에 있어서 접근성도 좋고 주문하는대로 잘 만들어주셔서 좋아요. 사장님 센스가 좋으셔서 믿고 맡깁니다.</blockquote>
-                            <div class="who"><span class="stars">★★★★★</span> lavender milkshake님 · 영수증 인증</div>
-                        </div>
-                        <div class="reveal">
-                            <blockquote>사장님이 친절하시고 스토크 꽃다발 급히 주문했는데 예뻤어요! 특별한 날 덕분에 기분 좋았습니다.</blockquote>
-                            <div class="who"><span class="stars">★★★★★</span> gre****님 · 영수증 인증</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 오시는 길 -->
-        <section id="contact" class="sec">
-            <div class="wrap contact">
-                <div class="reveal">
-                    <span class="eyebrow">Visit</span>
-                    <h2 style="margin-top:12px">꽃마을에 난향가득</h2>
-                    <ul class="info">
-                        <li>
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div><b>LOCATION</b>사랑의교회, 서초역 인근<br><small>매장 앞 잠시 주차 가능합니다.</small></div>
-                        </li>
-                        <li>
-                            <i class="fas fa-phone-alt"></i>
-                            <div><b>CALL</b><a class="tel" href="tel:0507-1485-4011">0507-1485-4011</a></div>
-                        </li>
-                        <li>
-                            <i class="fas fa-comment"></i>
-                            <div><b>KAKAO TALK</b>ID: holaflower</div>
-                        </li>
-                        <li>
-                            <i class="fas fa-clock"></i>
-                            <div><b>RESERVATION</b>미리 예약해 주시면 더욱 정성껏 준비해 드립니다.<br><small>당일 예약, 픽업, 배달 가능</small></div>
-                        </li>
-                    </ul>
-                    <div class="contact-cta">
-                        <a href="tel:0507-1485-4011" class="btn btn-amber"><i class="fas fa-phone-alt"></i> 전화 걸기</a>
-                        <button id="kakao-btn" class="btn btn-kakao" type="button">카카오톡 ID 복사</button>
-                    </div>
-                </div>
-                <div class="map reveal">
-                    <iframe src="https://maps.google.com/maps?q=꽃마을에난향가득%20서초&t=&z=16&ie=UTF8&iwloc=&output=embed"
-                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-                        title="꽃마을에 난향가득 위치"></iframe>
-                    <a class="naver" href="https://naver.me/Fmfa6W2y" target="_blank" rel="noopener">N 네이버 지도로 보기</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="wrap foot">
-            <div>
-                <a href="#" class="logo">꽃마을에 <em>난향가득</em></a>
-                <p style="margin-top:6px">서초역·사랑의교회 인근 | 0507-1485-4011</p>
-                <p>© 2025 Flower Village. All rights reserved.</p>
-            </div>
-            <a href="https://www.instagram.com/flowervillage_/" target="_blank" rel="noopener" aria-label="인스타그램"><i
-                    class="fab fa-instagram" style="font-size:28px"></i></a>
+  <!-- 매장 안내 -->
+  <section class="sec sec--tinted" id="visit" aria-labelledby="visit-title">
+    <div class="wrap visit-grid">
+      <div class="ink-reveal">
+        <div class="sec__head" style="margin-bottom: 24px;">
+          <div>
+            <h2 id="visit-title">꽃마을에... 난향가득</h2>
+            <p class="sec__sub">서초역과 사랑의교회 사이, 매장 앞 잠시 주차가 가능합니다.</p>
+          </div>
         </div>
-    </footer>
+        <dl class="visit-info">
+          <div class="visit-row"><dt>위치</dt><dd>서울 서초구 서초동 (서초역 · 사랑의교회 인근)</dd></div>
+          <div class="visit-row"><dt>전화</dt><dd><a href="tel:0507-1485-4011" style="text-decoration: underline;">0507-1485-4011</a></dd></div>
+          <div class="visit-row"><dt>카카오톡</dt><dd>ID: holaflower <button class="foot__btn" id="copy-kakao" type="button" style="color: var(--ink); border-color: var(--ink-line); padding: 2px 10px; font-size: 12px; margin-left: 8px;">복사</button></dd></div>
+          <div class="visit-row"><dt>운영 안내</dt><dd>당일 예약 · 매장 픽업 · 인근 배달 가능</dd></div>
+        </dl>
+        <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px;">
+          <a class="btn btn--ink" href="https://naver.me/Fmfa6W2y" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+            네이버 지도로 보기
+          </a>
+          <a class="btn btn--paper" href="https://www.instagram.com/flowervillage_/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r="0.8" fill="currentColor"/></svg>
+            인스타그램
+          </a>
+        </div>
+      </div>
 
-    <button id="music-btn" class="music" type="button" title="배경음악 켜기/끄기" aria-label="배경음악 켜기/끄기">
-        <i class="fas fa-music"></i>
-    </button>
+      <figure class="scroll-frame ink-reveal" style="margin: 0;">
+        <img src="images/hero.webp" alt="저녁 불빛이 켜진 꽃마을에 난향가득 매장 입구" loading="lazy">
+      </figure>
+    </div>
+  </section>
 
-    <script>
-        document.documentElement.classList.add('js');
+  <!-- 꽃과 난 작품 -->
+  <section class="sec" id="works" aria-labelledby="works-title">
+    <div class="wrap">
+      <div class="sec__head ink-reveal">
+        <div>
+          <h2 id="works-title">계절과 용도에 맞춘 꽃 작업</h2>
+          <p class="sec__sub">원하시는 사진이 있다면 캡처해 보내주세요. 예산과 받는 분의 분위기에 맞춰 조합합니다.</p>
+        </div>
+        <a class="btn btn--paper" href="bouquet/">꽃다발 공방에서 미리 조합하기</a>
+      </div>
 
-        // 배경음악
-        const musicBtn = document.getElementById('music-btn');
-        const bgm = document.getElementById('bgm-player');
-        const musicIcon = musicBtn.querySelector('i');
-        let playing = false;
-        musicBtn.addEventListener('click', () => {
-            if (playing) {
-                bgm.pause();
-                musicBtn.classList.remove('on');
-                musicIcon.className = 'fas fa-music';
-                playing = false;
-            } else {
-                bgm.play().then(() => {
-                    musicBtn.classList.add('on');
-                    musicIcon.className = 'fas fa-compact-disc';
-                    playing = true;
-                }).catch(() => {
-                    alert("음악 파일을 찾을 수 없습니다.\n같은 폴더에 'bgm.mp3' 파일이 있는지 확인해주세요.");
-                });
-            }
-        });
+      <div class="works-grid">
+        <article class="work-card ink-reveal">
+          <div class="work-card__media">
+            <img src="2025-12-18%20184907.jpg" alt="튤립과 칼라, 리시안셔스로 만든 감성 핸드타이드 꽃다발" loading="lazy">
+          </div>
+          <div class="work-card__body">
+            <span class="work-card__tag">HAND-TIED BOUQUET</span>
+            <h3>감성 핸드타이드</h3>
+            <p>생일과 기념일, 감사 인사를 위해 매일 아침 들여온 생화의 색감을 조화롭게 엮습니다.</p>
+          </div>
+        </article>
 
-        // 모바일 메뉴
-        const btn = document.getElementById('mobile-menu-btn');
-        const menu = document.getElementById('mobile-menu');
-        const setMenu = (open) => {
-            menu.classList.toggle('open', open);
-            btn.setAttribute('aria-expanded', String(open));
-        };
-        btn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
-        menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+        <article class="work-card ink-reveal">
+          <div class="work-card__media">
+            <img src="seocho-flower-bouquet2.png" alt="달항아리 화기에 담긴 동양난" loading="lazy">
+          </div>
+          <div class="work-card__body">
+            <span class="work-card__tag">ORIENTAL ORCHID</span>
+            <h3>동·서양난과 개업 화분</h3>
+            <p>승진과 영전, 개업 선물에 품격을 더하는 난 화분에 축하 문구 리본까지 정성껏 준비합니다.</p>
+          </div>
+        </article>
 
-        // 카카오톡 ID 복사
-        document.getElementById('kakao-btn').addEventListener('click', async (e) => {
-            const el = e.currentTarget, orig = el.textContent;
-            try {
-                await navigator.clipboard.writeText('holaflower');
-                el.textContent = '복사됨! 카톡에서 검색하세요';
-            } catch (_) {
-                alert('카카오톡 ID 검색: holaflower');
-            }
-            setTimeout(() => (el.textContent = orig), 2500);
-        });
+        <article class="work-card ink-reveal">
+          <div class="work-card__media">
+            <img src="2025-12-18%20185037.jpg" alt="출산과 승진 축하용 플라워 바스켓" loading="lazy">
+          </div>
+          <div class="work-card__body">
+            <span class="work-card__tag">FLOWER BASKET</span>
+            <h3>플라워 바스켓</h3>
+            <p>풍성한 계절 꽃을 꽂아 오래 두고 감상하실 수 있는 출산·승진 축하 꽃바구니입니다.</p>
+          </div>
+        </article>
 
-        // 스크롤 등장 + 네비 배경
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+        <article class="work-card ink-reveal">
+          <div class="work-card__media">
+            <img src="2025-12-18%20185409.jpg" alt="웨딩과 성전 꽃꽂이" loading="lazy">
+          </div>
+          <div class="work-card__body">
+            <span class="work-card__tag">WEDDING &amp; SANCTUARY</span>
+            <h3>웨딩 및 성전 꽃꽂이</h3>
+            <p>사랑의교회 인근 예식과 성전 행사 공간에 맞춰 현장 세팅과 배송을 진행합니다.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-        const nav = document.getElementById('navbar');
-        const onScroll = () => nav.classList.toggle('solid', window.scrollY > 40);
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-    </script>
+  <!-- 꽃다발 공방 안내 -->
+  <section class="sec" id="workshop" style="padding-top: 0;" aria-labelledby="workshop-title">
+    <div class="wrap">
+      <div class="workshop-box ink-reveal">
+        <div>
+          <span class="workshop-box__tag">ONLINE BOUQUET WORKSHOP</span>
+          <h2 id="workshop-title">꽃다발 공방에서 미리 조합해 보세요</h2>
+          <p>오늘 들어온 꽃과 예산, 용도에 맞춰 나만의 꽃다발 조합을 미리 살펴보고 바로 주문서까지 작성할 수 있습니다.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a class="btn btn--ink" href="bouquet/">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="M12 9c-2.8-1-4-3.2-3.5-5.5 1.8.3 3.2 1.4 3.5 3.2.3-1.8 1.7-2.9 3.5-3.2C16 5.8 14.8 8 12 9z"/><path d="M7 13l5 3 5-3"/><path d="M8.5 17.5h7"/></svg>
+              꽃다발 공방 열기
+            </a>
+            <a class="btn btn--paper" href="bouquet/#seller">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2"/></svg>
+              사장님 화면 (사입·주문)
+            </a>
+          </div>
+        </div>
+        <div class="workshop-box__media">
+          <img src="seocho-flower-bouquet.png" alt="꽃다발 공방 작업대 위 생화 조합" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 주문 방법 & 방문 후기 -->
+  <section class="sec sec--tinted" id="order" aria-labelledby="order-title">
+    <div class="wrap">
+      <div class="sec__head ink-reveal">
+        <div>
+          <h2 id="order-title">주문 방법과 방문 후기</h2>
+          <p class="sec__sub">미리 예약해 주시면 원하시는 꽃을 더 정성껏 준비해 드립니다.</p>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step ink-reveal">
+          <span class="step__num">一</span>
+          <h3>원하는 느낌 고르기</h3>
+          <p>인스타그램이나 갤러리에서 마음에 드는 사진을 캡처하거나, 예산과 용도만 알려주셔도 됩니다.</p>
+        </div>
+        <div class="step ink-reveal">
+          <span class="step__num">二</span>
+          <h3>전화 또는 카톡 상담</h3>
+          <p>받는 분과 날짜, 예산을 알려주시면 당일 가능한 꽃 구성을 바로 안내해 드립니다.</p>
+        </div>
+        <div class="step ink-reveal">
+          <span class="step__num">三</span>
+          <h3>매장 픽업 또는 배달</h3>
+          <p>매장 앞 잠시 주차가 가능하며, 당일 예약과 픽업, 서초 인근 배달 모두 지원합니다.</p>
+        </div>
+      </div>
+
+      <div class="reviews-grid" aria-label="방문자 후기">
+        <article class="review ink-reveal">
+          <blockquote>“원하는 가격대 꽃다발 말씀드리니 바로 꽃 조합해서 만들어주셨어요. 꽃 하나하나 싱싱하고 조합도 고급스러워요.”</blockquote>
+          <cite>dd277님 · 영수증 인증 방문자</cite>
+        </article>
+        <article class="review ink-reveal">
+          <blockquote>“가까운 곳에 있어서 접근성도 좋고 주문하는 대로 잘 만들어주셔서 좋아요. 사장님 센스가 좋으셔서 믿고 맡깁니다.”</blockquote>
+          <cite>lavender milkshake님 · 영수증 인증</cite>
+        </article>
+        <article class="review ink-reveal">
+          <blockquote>“사장님이 친절하시고 스토크 꽃다발 급히 주문했는데 예뻤어요. 특별한 날 덕분에 기분 좋았습니다.”</blockquote>
+          <cite>gre****님 · 영수증 인증</cite>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot__in">
+      <div>
+        <div class="foot__brand">꽃마을에 난향가득</div>
+        <p class="foot__meta">서울 서초구 서초동 (서초역·사랑의교회 인근) · 0507-1485-4011 · 카카오톡 holaflower</p>
+      </div>
+      <div class="foot__actions">
+        <a class="foot__btn" href="tel:0507-1485-4011">전화 문의</a>
+        <a class="foot__btn" href="https://naver.me/Fmfa6W2y" target="_blank" rel="noopener">네이버 지도</a>
+        <a class="foot__btn" href="https://www.instagram.com/flowervillage_/" target="_blank" rel="noopener">인스타그램</a>
+        <a class="foot__btn" href="bouquet/">꽃다발 공방</a>
+        <a class="foot__btn" href="bouquet/#seller">사장님 화면</a>
+      </div>
+    </div>
+    <div class="foot__legal">
+      <span>&copy; 2026 꽃마을에... 난향가득</span>
+      <span>서초역 · 사랑의교회 인근 꽃집</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 1. 상단 네비게이션 스크롤 상태
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 36);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // 2. 수묵 번짐 스크롤 등장
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.14 });
+  document.querySelectorAll('.ink-reveal').forEach((el) => io.observe(el));
+
+  // 3. 카카오톡 ID 복사
+  const copyBtn = document.getElementById('copy-kakao');
+  copyBtn?.addEventListener('click', async () => {
+    const prev = copyBtn.textContent;
+    try {
+      await navigator.clipboard.writeText('holaflower');
+      copyBtn.textContent = '복사됨';
+    } catch {
+      copyBtn.textContent = 'ID: holaflower';
+    }
+    setTimeout(() => { copyBtn.textContent = prev; }, 2000);
+  });
+
+  // 4. 움직이는 수묵화 인터랙티브 캔버스 (흩날리는 꽃잎 + 마우스 바람 + 클릭 먹물 번짐)
+  const canvas = document.getElementById('ink-canvas');
+  const ctx = canvas.getContext('2d');
+  const painting = document.getElementById('hero-painting');
+  const toggleBtn = document.getElementById('motion-toggle');
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let running = !prefersReduced;
+  if (!running) toggleBtn.textContent = '재생';
+
+  let width = 0, height = 0, dpr = 1;
+  const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = rect.width;
+    height = rect.height;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // 꽃잎 파티클
+  const PETAL_COUNT = 26;
+  const petals = Array.from({ length: PETAL_COUNT }, () => spawnPetal(true));
+
+  function spawnPetal(randomY = false) {
+    return {
+      x: Math.random() * (width || 1200),
+      y: randomY ? Math.random() * (height || 800) : -20 - Math.random() * 60,
+      size: 5 + Math.random() * 7,
+      vx: -0.35 + Math.random() * 0.7,
+      vy: 0.45 + Math.random() * 0.65,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.025,
+      swayPhase: Math.random() * Math.PI * 2,
+      alpha: 0.35 + Math.random() * 0.45,
+      tone: Math.random() > 0.25 ? '239, 166, 178' : '246, 232, 224'
+    };
+  }
+
+  // 먹물 번짐 파동
+  const inkDrops = [];
+  function addInkDrop(x, y, maxR = 90) {
+    inkDrops.push({
+      x, y,
+      r: 6,
+      maxR,
+      alpha: 0.22
+    });
+  }
+
+  // 마우스/터치 바람 인터랙션 (배경 화폭 흔들림 없음)
+  let lastTrail = 0;
+  canvas.addEventListener('pointermove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const nx = e.clientX - rect.left;
+    const ny = e.clientY - rect.top;
+    pointer.vx = (nx - pointer.x) * 0.35;
+    pointer.vy = (ny - pointer.y) * 0.35;
+    pointer.x = nx;
+    pointer.y = ny;
+    pointer.active = true;
+
+    const now = performance.now();
+    if (running && now - lastTrail > 90) {
+      addInkDrop(nx, ny, 38);
+      lastTrail = now;
+    }
+  });
+
+  canvas.addEventListener('pointerleave', () => {
+    pointer.active = false;
+  });
+
+  canvas.addEventListener('click', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const cx = e.clientX - rect.left;
+    const cy = e.clientY - rect.top;
+    addInkDrop(cx, cy, 130);
+    // 클릭 지점 주변 꽃잎 흩날리기
+    petals.forEach((p) => {
+      const dx = p.x - cx;
+      const dy = p.y - cy;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 180 && dist > 1) {
+        p.vx += (dx / dist) * 2.2;
+        p.vy += (dy / dist) * 1.4 - 0.8;
+      }
+    });
+  });
+
+  toggleBtn.addEventListener('click', () => {
+    running = !running;
+    toggleBtn.textContent = running ? '정지' : '재생';
+    if (running) requestAnimationFrame(loop);
+  });
+
+  function drawPetal(p) {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.angle);
+    ctx.fillStyle = `rgba(${p.tone}, ${p.alpha})`;
+    ctx.beginPath();
+    ctx.moveTo(0, -p.size);
+    ctx.bezierCurveTo(p.size * 0.85, -p.size * 0.4, p.size * 0.75, p.size * 0.7, 0, p.size);
+    ctx.bezierCurveTo(-p.size * 0.75, p.size * 0.7, -p.size * 0.85, -p.size * 0.4, 0, -p.size);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function loop(t) {
+    if (!running) return;
+    ctx.clearRect(0, 0, width, height);
+
+    // 1. 먹물 번짐 렌더
+    for (let i = inkDrops.length - 1; i >= 0; i--) {
+      const d = inkDrops[i];
+      d.r += (d.maxR - d.r) * 0.045;
+      d.alpha *= 0.962;
+      const grad = ctx.createRadialGradient(d.x, d.y, d.r * 0.15, d.x, d.y, d.r);
+      grad.addColorStop(0, `rgba(30, 28, 26, ${d.alpha * 0.55})`);
+      grad.addColorStop(0.6, `rgba(95, 113, 77, ${d.alpha * 0.35})`);
+      grad.addColorStop(1, 'rgba(30, 28, 26, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fill();
+      if (d.alpha < 0.008) inkDrops.splice(i, 1);
+    }
+
+    // 2. 흩날리는 꽃잎 렌더
+    for (let i = 0; i < petals.length; i++) {
+      const p = petals[i];
+      p.swayPhase += 0.02;
+      const wind = Math.sin(p.swayPhase + t * 0.0006) * 0.35;
+
+      if (pointer.active) {
+        const dx = p.x - pointer.x;
+        const dy = p.y - pointer.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 130 && dist > 1) {
+          const force = (1 - dist / 130) * 0.45;
+          p.vx += (dx / dist) * force + pointer.vx * 0.02;
+          p.vy += (dy / dist) * force + pointer.vy * 0.02;
+        }
+      }
+
+      p.vx *= 0.985;
+      p.vy = p.vy * 0.985 + 0.012;
+      p.x += p.vx + wind;
+      p.y += p.vy;
+      p.angle += p.spin;
+
+      if (p.y > height + 30 || p.x < -40 || p.x > width + 40) {
+        petals[i] = spawnPetal(false);
+      }
+      drawPetal(p);
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  if (running) requestAnimationFrame(loop);
+</script>
 </body>
-
 </html>
