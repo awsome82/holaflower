@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>난향가득 꽃다발 공방</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="오늘 들어온 꽃으로 직접 꽃다발을 조합하고 가격을 확인하는 꽃마을에 난향가득의 꽃다발 공방 (프로토타입)">
+<meta name="description" content="오늘 들어온 꽃으로 직접 꽃다발을 조합하고 가격을 확인하는 꽃마을에 난향가득의 꽃다발 공방">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -252,7 +252,7 @@ td.money input { text-align: right; }
       <a href="#make" id="tab-make">꽃다발 만들기</a>
       <a href="#seller" id="tab-seller">사장님 화면</a>
     </nav>
-    <span class="pill">프로토타입 · 이 브라우저에만 저장</span>
+    <a class="pill" href="../" style="text-decoration:none">홈으로 돌아가기</a>
   </div>
 </header>
 
@@ -261,7 +261,7 @@ td.money input { text-align: right; }
   <div id="view-make" class="wrap make">
     <section class="ai card card-pad" aria-labelledby="ai-title">
       <div class="sec-title">
-        <h2 id="ai-title">AI 추천 <span class="pill">데모</span></h2>
+        <h2 id="ai-title">꽃다발 추천</h2>
         <span class="hint">오늘 들어온 꽃 안에서만 골라요</span>
       </div>
       <form class="ai-form" id="ai-form">
@@ -291,7 +291,6 @@ td.money input { text-align: right; }
         <button class="btn btn-primary go" type="submit">추천 받기</button>
       </form>
       <div class="recs" id="recs"></div>
-      <p class="ai-note">지금은 정해진 규칙(용도별 색, 홀수 메인 꽃, 예산 배분)으로 조합을 만듭니다. 실제 서비스에서는 AI 모델이 이 재고 목록 안에서만 고르도록 연결합니다.</p>
     </section>
 
     <section class="shelf" aria-labelledby="shelf-title">
@@ -401,7 +400,7 @@ td.money input { text-align: right; }
         </div>
         <button class="btn btn-small" type="button" data-act="bulk-price">사입가 × 배율로 판매가 채우기</button>
         <button class="btn btn-small" type="button" data-act="add-flower">+ 꽃 추가</button>
-        <button class="btn btn-small" type="button" data-act="reset" id="reset-btn">예시 데이터로 되돌리기</button>
+        <button class="btn btn-small" type="button" data-act="reset" id="reset-btn">기본 목록으로 되돌리기</button>
       </div>
       <div class="table-scroll">
         <table>
@@ -1136,7 +1135,7 @@ function renderOrders() {
     return `<article class="order card">
       ${bouquetCanvas(o.items, o.wrap, `주문 ${o.id} 꽃다발`, 1, o.card)}
       <div style="min-width:0">
-        <div class="order-head"><b>${esc(o.id)}${o.example ? ' <span class="pill">예시</span>' : ''}</b><span class="status ${o.status}">${STATUS[o.status]}</span></div>
+        <div class="order-head"><b>${esc(o.id)}</b><span class="status ${o.status}">${STATUS[o.status]}</span></div>
         <div class="who">${esc(o.name)} · ${esc(o.phone)} · 픽업 ${esc(o.pickup)} · 접수 ${time}</div>
         ${o.memo ? `<div class="memo">${esc(o.memo)}</div>` : ''}
         <ul>${o.items.map(i => `<li><span class="dot" style="background:${esc(i.color)}"></span>${esc(label(i))} <span class="stems num">${i.count}송이</span></li>`).join('')}</ul>
@@ -1261,7 +1260,7 @@ document.addEventListener('click', e => {
     save(); renderLedger(); toast('목록에서 뺐어요.');
   } else if (act === 'reset') {
     if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = '한 번 더 누르면 되돌려요'; setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.textContent = '예시 데이터로 되돌리기'; } }, 3000); return; }
-    state = freshState(); save(); b.dataset.armed = ''; b.textContent = '예시 데이터로 되돌리기'; renderSeller(); toast('예시 데이터로 되돌렸어요.');
+    state = freshState(); save(); b.dataset.armed = ''; b.textContent = '기본 목록으로 되돌리기'; renderSeller(); toast('기본 목록으로 되돌렸어요.');
   }
 });
 
@@ -1365,8 +1364,8 @@ $('#order-form').addEventListener('submit', e => {
 
 /* ================= 시작 ================= */
 const today = new Date().toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' });
-$('#shelf-date').textContent = `${today} 사입분 · 예시 데이터`;
-$('#ledger-date').textContent = `${today} · 가격은 예시예요`;
+$('#shelf-date').textContent = `${today} 사입분`;
+$('#ledger-date').textContent = `${today} 사입 장부`;
 pickupOptions();
 preload().then(() => {
   ready = true;
