@@ -61,7 +61,7 @@
 
   img { display: block; max-width: 100%; }
   a { color: inherit; text-decoration: none; }
-  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3, p { margin: 0; word-break: keep-all; }
   h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
 
   .wrap { width: var(--wrap); margin-inline: auto; }
@@ -196,12 +196,27 @@
     inset: 0;
     z-index: 1;
   }
-  .hero__painting img {
+  .hero__painting img,
+  .hero__painting canvas {
     width: 100%;
     height: 100%;
+    display: block;
+  }
+  .hero__painting img {
     object-fit: cover;
     object-position: center 42%;
   }
+  #orchid-scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+  #orchid-scene.ready { opacity: 1; }
 
   /* 수묵 안개 그라데이션 (하단 텍스트 가독성 + 한지 연결) */
   .hero__mist {
@@ -322,8 +337,44 @@
   }
 
   /* ---------- 수묵 섹션 공통 & 등장 ---------- */
-  .sec { padding-block: clamp(72px, 10vw, 128px); }
+  .sec { position: relative; padding-block: clamp(72px, 10vw, 128px); overflow: hidden; }
   .sec--tinted { background: var(--paper-deep); }
+  .sec > .wrap { position: relative; z-index: 2; }
+
+  /* 스크롤 하단 수묵담채 배경 레이어 */
+  .sec--mist {
+    background: var(--paper);
+  }
+  .sec--mist::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url('images/ink-mist-backdrop.jpg') center top / cover no-repeat;
+    opacity: 0.72;
+    pointer-events: none;
+    z-index: 0;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  }
+  .sec--order-bg {
+    background: var(--paper-deep);
+  }
+  .sec--order-bg::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(860px, 76vw);
+    height: min(490px, 72%);
+    background: url('images/ink-orchid-corner.jpg') right bottom / cover no-repeat;
+    opacity: 0.78;
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: radial-gradient(ellipse at 78% 78%, #000 40%, transparent 92%);
+    mask-image: radial-gradient(ellipse at 78% 78%, #000 40%, transparent 92%);
+  }
+
   .sec__head {
     display: flex;
     justify-content: space-between;
@@ -349,28 +400,24 @@
     filter: blur(0);
   }
 
-  /* 수묵 산수 구분선 */
-  .ink-ridge {
-    width: 100%;
-    height: 56px;
-    overflow: hidden;
-    line-height: 0;
-  }
-  .ink-ridge svg { width: 100%; height: 100%; display: block; }
-
-  /* ---------- 매장 안내 (Visit) ---------- */
+  /* ---------- 매장 안내 (Visit - 족자 프레임) ---------- */
   .visit-grid {
     display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: clamp(28px, 5vw, 72px);
+    grid-template-columns: 1fr 1.12fr;
+    gap: clamp(28px, 5vw, 68px);
     align-items: center;
+    background: rgba(245, 239, 226, 0.88);
+    backdrop-filter: blur(4px);
+    border: 1px solid var(--ink-line);
+    padding: clamp(24px, 4vw, 48px);
+    box-shadow: inset 0 0 0 6px rgba(245, 239, 226, 0.9), inset 0 0 0 7px rgba(30, 28, 26, 0.08);
   }
   .visit-info {
     display: grid;
-    gap: 20px;
+    gap: 18px;
   }
   .visit-row {
-    padding-top: 16px;
+    padding-top: 14px;
     border-top: 1px solid var(--ink-line);
     display: grid;
     grid-template-columns: 96px 1fr;
@@ -381,9 +428,10 @@
   .visit-row dd { margin: 0; }
   .scroll-frame {
     position: relative;
-    padding: 14px;
+    padding: 12px;
     background: var(--paper-deep);
     border: 1px solid var(--ink-line);
+    box-shadow: 0 10px 28px rgba(30, 28, 26, 0.08);
   }
   .scroll-frame img {
     width: 100%;
@@ -391,21 +439,26 @@
     object-fit: cover;
   }
 
-  /* ---------- 꽃과 난 갤러리 (Interactive Cards) ---------- */
+  /* ---------- 꽃과 난 갤러리 (수묵 화첩 스타일) ---------- */
   .works-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
+    gap: 32px;
+    align-items: start;
   }
   .work-card {
-    background: var(--paper);
+    background: rgba(250, 245, 234, 0.94);
     border: 1px solid var(--ink-line);
     overflow: hidden;
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+  .work-card:nth-child(even) {
+    margin-top: 32px;
   }
   .work-card:hover {
     transform: translateY(-4px);
     border-color: var(--ink);
+    box-shadow: 0 14px 34px rgba(30, 28, 26, 0.09);
   }
   .work-card__media {
     overflow: hidden;
@@ -423,10 +476,12 @@
     padding: 22px 24px 26px;
   }
   .work-card__tag {
-    font-size: 12px;
+    font-family: var(--brush);
+    font-size: 20px;
     color: var(--seal);
-    font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.04em;
+    display: block;
+    line-height: 1.1;
   }
   .work-card__body h3 {
     font-size: 22px;
@@ -440,20 +495,21 @@
   /* ---------- 꽃다발 공방 배너 섹션 ---------- */
   .workshop-box {
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: clamp(28px, 5vw, 64px);
+    grid-template-columns: 1fr 1.15fr;
+    gap: clamp(28px, 5vw, 56px);
     align-items: center;
-    background: var(--paper-deep);
+    background: rgba(250, 245, 234, 0.92);
     border: 1px solid var(--ink-line);
     padding: clamp(28px, 4vw, 52px);
+    box-shadow: inset 0 0 0 6px rgba(245, 239, 226, 0.9), inset 0 0 0 7px rgba(30, 28, 26, 0.08);
   }
   .workshop-box__tag {
     display: inline-block;
-    font-size: 12px;
-    letter-spacing: 0.1em;
+    font-family: var(--brush);
+    font-size: 22px;
+    letter-spacing: 0.04em;
     color: var(--seal);
-    font-weight: 500;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
   }
   .workshop-box h2 {
     font-size: clamp(24px, 3vw, 34px);
@@ -470,7 +526,7 @@
   }
   .workshop-box__media img {
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
   }
 
@@ -503,7 +559,8 @@
     border-top: 1px solid var(--ink-line);
   }
   .review {
-    background: var(--paper-deep);
+    background: rgba(245, 239, 226, 0.86);
+    backdrop-filter: blur(4px);
     padding: 24px;
     border: 1px solid var(--ink-line);
   }
@@ -564,6 +621,7 @@
     .hero__content { grid-template-columns: 1fr; }
     .hero__aside { align-items: flex-start; }
     .visit-grid, .works-grid, .workshop-box, .steps-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .work-card:nth-child(even) { margin-top: 0; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -592,9 +650,10 @@
 
 <main id="top">
   <!-- 인터랙티브 움직이는 수묵화 히어로 -->
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero" id="hero" aria-labelledby="hero-title">
     <div class="hero__painting" id="hero-painting">
-      <img src="Gemini_Generated_Image_j711xuj711xuj711.png" alt="한지 위에 그려진 동양난과 모란, 국화, 벚꽃, 수묵 산수화" fetchpriority="high">
+      <img id="hero-img" src="Gemini_Generated_Image_j711xuj711xuj711.png" alt="한지 위에 그려진 동양난과 모란, 국화, 벚꽃, 수묵 산수화" fetchpriority="high">
+      <canvas id="orchid-scene" aria-hidden="true"></canvas>
     </div>
     <div class="hero__mist" aria-hidden="true"></div>
     <canvas id="ink-canvas" aria-label="마우스를 움직여 꽃잎을 흩날리거나 클릭하여 먹물 번짐을 볼 수 있는 수묵화 캔버스"></canvas>
@@ -618,23 +677,15 @@
 
       <div class="hero__aside">
         <div class="canvas-hint">
-          <span>화폭을 스치거나 클릭해 보세요</span>
+          <span>동양란에 마우스를 올리거나 화폭을 클릭해 보세요</span>
           <button class="motion-toggle" id="motion-toggle" type="button">정지</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 수묵 산수 경계 -->
-  <div class="ink-ridge" aria-hidden="true">
-    <svg viewBox="0 0 1440 56" preserveAspectRatio="none">
-      <path d="M0,56 L0,36 Q180,8 360,30 T720,24 T1080,34 T1440,18 L1440,56 Z" fill="#ebe2cf" opacity="0.55"/>
-      <path d="M0,56 L0,44 Q240,22 480,40 T960,32 T1440,42 L1440,56 Z" fill="#ebe2cf"/>
-    </svg>
-  </div>
-
   <!-- 매장 안내 -->
-  <section class="sec sec--tinted" id="visit" aria-labelledby="visit-title">
+  <section class="sec sec--mist" id="visit" aria-labelledby="visit-title">
     <div class="wrap visit-grid">
       <div class="ink-reveal">
         <div class="sec__head" style="margin-bottom: 24px;">
@@ -668,7 +719,7 @@
   </section>
 
   <!-- 꽃과 난 작품 -->
-  <section class="sec" id="works" aria-labelledby="works-title">
+  <section class="sec sec--mist" id="works" aria-labelledby="works-title">
     <div class="wrap">
       <div class="sec__head ink-reveal">
         <div>
@@ -684,7 +735,7 @@
             <img src="2025-12-18%20184907.jpg" alt="튤립과 칼라, 리시안셔스로 만든 감성 핸드타이드 꽃다발" loading="lazy">
           </div>
           <div class="work-card__body">
-            <span class="work-card__tag">HAND-TIED BOUQUET</span>
+            <span class="work-card__tag">계절 생화 다발</span>
             <h3>감성 핸드타이드</h3>
             <p>생일과 기념일, 감사 인사를 위해 매일 아침 들여온 생화의 색감을 조화롭게 엮습니다.</p>
           </div>
@@ -695,7 +746,7 @@
             <img src="seocho-flower-bouquet2.png" alt="달항아리 화기에 담긴 동양난" loading="lazy">
           </div>
           <div class="work-card__body">
-            <span class="work-card__tag">ORIENTAL ORCHID</span>
+            <span class="work-card__tag">승진 · 영전 · 개업</span>
             <h3>동·서양난과 개업 화분</h3>
             <p>승진과 영전, 개업 선물에 품격을 더하는 난 화분에 축하 문구 리본까지 정성껏 준비합니다.</p>
           </div>
@@ -706,7 +757,7 @@
             <img src="2025-12-18%20185037.jpg" alt="출산과 승진 축하용 플라워 바스켓" loading="lazy">
           </div>
           <div class="work-card__body">
-            <span class="work-card__tag">FLOWER BASKET</span>
+            <span class="work-card__tag">축하 · 감사 바구니</span>
             <h3>플라워 바스켓</h3>
             <p>풍성한 계절 꽃을 꽂아 오래 두고 감상하실 수 있는 출산·승진 축하 꽃바구니입니다.</p>
           </div>
@@ -717,7 +768,7 @@
             <img src="2025-12-18%20185409.jpg" alt="웨딩과 성전 꽃꽂이" loading="lazy">
           </div>
           <div class="work-card__body">
-            <span class="work-card__tag">WEDDING &amp; SANCTUARY</span>
+            <span class="work-card__tag">예식 · 공간 장식</span>
             <h3>웨딩 및 성전 꽃꽂이</h3>
             <p>사랑의교회 인근 예식과 성전 행사 공간에 맞춰 현장 세팅과 배송을 진행합니다.</p>
           </div>
@@ -731,7 +782,7 @@
     <div class="wrap">
       <div class="workshop-box ink-reveal">
         <div>
-          <span class="workshop-box__tag">ONLINE BOUQUET WORKSHOP</span>
+          <span class="workshop-box__tag">나만의 꽃 조합</span>
           <h2 id="workshop-title">꽃다발 공방에서 미리 조합해 보세요</h2>
           <p>오늘 들어온 꽃과 예산, 용도에 맞춰 나만의 꽃다발 조합을 미리 살펴보고 바로 주문서까지 작성할 수 있습니다.</p>
           <a class="btn btn--ink" href="bouquet/">
@@ -740,14 +791,14 @@
           </a>
         </div>
         <div class="workshop-box__media">
-          <img src="seocho-flower-bouquet.png" alt="꽃다발 공방 작업대 위 생화 조합" loading="lazy">
+          <img src="images/ink-atelier-bouquet.jpg" alt="수묵담채화로 그린 꽃다발 공방 작업대와 생화 다발" loading="lazy">
         </div>
       </div>
     </div>
   </section>
 
   <!-- 주문 방법 & 방문 후기 -->
-  <section class="sec sec--tinted" id="order" aria-labelledby="order-title">
+  <section class="sec sec--order-bg" id="order" aria-labelledby="order-title">
     <div class="wrap">
       <div class="sec__head ink-reveal">
         <div>
@@ -796,7 +847,7 @@
   <div class="wrap">
     <div class="foot__in">
       <div>
-        <div class="foot__brand">꽃마을에 난향가득</div>
+        <div class="foot__brand">꽃마을에... 난향가득</div>
         <p class="foot__meta">서울 서초구 서초동 (서초역·사랑의교회 인근) · 0507-1485-4011 · 카카오톡 holaflower</p>
       </div>
       <div class="foot__actions">
@@ -844,10 +895,13 @@
     setTimeout(() => { copyBtn.textContent = prev; }, 2000);
   });
 
-  // 4. 움직이는 수묵화 인터랙티브 캔버스 (흩날리는 꽃잎 + 마우스 바람 + 클릭 먹물 번짐)
+  // 4. 움직이는 수묵화 인터랙티브 캔버스 (정밀 누끼 꽃송이 레이어 + 꽃잎 + 먹물 번짐)
+  const heroEl = document.getElementById('hero');
   const canvas = document.getElementById('ink-canvas');
   const ctx = canvas.getContext('2d');
-  const painting = document.getElementById('hero-painting');
+  const heroImg = document.getElementById('hero-img');
+  const sceneCanvas = document.getElementById('orchid-scene');
+  const sCtx = sceneCanvas.getContext('2d');
   const toggleBtn = document.getElementById('motion-toggle');
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -856,6 +910,123 @@
 
   let width = 0, height = 0, dpr = 1;
   const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
+  let imgNaturalW = 2752, imgNaturalH = 1536;
+
+  // 개별 동양란 꽃송이 정밀 누끼 레이어 (원본 화폭 배경판 + 줄기 고정점 기준 회전)
+  const BLOOMS = [
+    {
+      name: 'orchid-1',
+      src: 'images/cutouts/orchid-1.png',
+      x1: 0.514, y1: 0.112, x2: 0.628, y2: 0.316,
+      u: 0.568, v: 0.215, pu: 0.566, pv: 0.262, rx: 0.056, ry: 0.095,
+      amp: 0.036, freq: 2.5, pos: 0, vel: 0, energy: 0, target: 0, wasIn: false, img: null
+    },
+    {
+      name: 'orchid-2',
+      src: 'images/cutouts/orchid-2.png',
+      x1: 0.450, y1: 0.212, x2: 0.576, y2: 0.388,
+      u: 0.505, v: 0.312, pu: 0.510, pv: 0.354, rx: 0.056, ry: 0.088,
+      amp: 0.035, freq: 2.8, pos: 0, vel: 0, energy: 0, target: 0, wasIn: false, img: null
+    },
+    {
+      name: 'orchid-3',
+      src: 'images/cutouts/orchid-3.png',
+      x1: 0.614, y1: 0.280, x2: 0.745, y2: 0.448,
+      u: 0.678, v: 0.365, pu: 0.660, pv: 0.402, rx: 0.062, ry: 0.086,
+      amp: 0.036, freq: 2.4, pos: 0, vel: 0, energy: 0, target: 0, wasIn: false, img: null
+    },
+    {
+      name: 'orchid-4',
+      src: 'images/cutouts/orchid-4.png',
+      x1: 0.548, y1: 0.370, x2: 0.676, y2: 0.528,
+      u: 0.612, v: 0.448, pu: 0.612, pv: 0.490, rx: 0.058, ry: 0.080,
+      amp: 0.034, freq: 3.0, pos: 0, vel: 0, energy: 0, target: 0, wasIn: false, img: null
+    }
+  ];
+  const BLOOM_DRAW_ORDER = [1, 3, 2, 0];
+  let lastBloomPetal = 0;
+
+  function getCoverRect() {
+    const va = width / Math.max(height, 1);
+    const ia = imgNaturalW / imgNaturalH;
+    let dw, dh, dx, dy;
+    if (va > ia) {
+      dw = width;
+      dh = width / ia;
+      dx = 0;
+      dy = (height - dh) * 0.42;
+    } else {
+      dh = height;
+      dw = height * ia;
+      dx = (width - dw) * 0.50;
+      dy = 0;
+    }
+    return { dx, dy, dw, dh };
+  }
+
+  function screenToImgUV(sx, sy) {
+    if (!width || !height) return { u: 0, v: 0 };
+    const { dx, dy, dw, dh } = getCoverRect();
+    return { u: (sx - dx) / dw, v: (sy - dy) / dh };
+  }
+
+  const plateImg = new Image();
+  let cutoutsReady = false;
+  let loadedCount = 0;
+  const totalLayers = 1 + BLOOMS.length;
+
+  function onLayerLoaded() {
+    loadedCount++;
+    if (loadedCount >= totalLayers) {
+      cutoutsReady = true;
+      sceneCanvas.classList.add('ready');
+      drawOrchidScene();
+    }
+  }
+
+  plateImg.addEventListener('load', () => {
+    if (plateImg.naturalWidth) {
+      imgNaturalW = plateImg.naturalWidth;
+      imgNaturalH = plateImg.naturalHeight;
+    }
+    onLayerLoaded();
+  });
+  plateImg.src = 'images/cutouts/hero-plate.jpg';
+
+  BLOOMS.forEach((b) => {
+    const im = new Image();
+    im.addEventListener('load', onLayerLoaded);
+    im.src = b.src;
+    b.img = im;
+  });
+
+  function drawOrchidScene() {
+    if (!cutoutsReady || !width || !height) return;
+    const { dx, dy, dw, dh } = getCoverRect();
+    sCtx.clearRect(0, 0, width, height);
+    sCtx.drawImage(plateImg, dx, dy, dw, dh);
+
+    for (let k = 0; k < BLOOM_DRAW_ORDER.length; k++) {
+      const b = BLOOMS[BLOOM_DRAW_ORDER[k]];
+      if (!b.img) continue;
+      const fx = dx + b.x1 * dw;
+      const fy = dy + b.y1 * dh;
+      const fw = (b.x2 - b.x1) * dw;
+      const fh = (b.y2 - b.y1) * dh;
+
+      if (Math.abs(b.pos) < 0.0002) {
+        sCtx.drawImage(b.img, fx, fy, fw, fh);
+      } else {
+        const px = dx + b.pu * dw;
+        const py = dy + b.pv * dh;
+        sCtx.save();
+        sCtx.translate(px, py);
+        sCtx.rotate(b.pos);
+        sCtx.drawImage(b.img, fx - px, fy - py, fw, fh);
+        sCtx.restore();
+      }
+    }
+  }
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
@@ -864,7 +1035,13 @@
     height = rect.height;
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
+    sceneCanvas.width = Math.floor(width * dpr);
+    sceneCanvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    sCtx.imageSmoothingEnabled = true;
+    sCtx.imageSmoothingQuality = 'high';
+    if (cutoutsReady) drawOrchidScene();
   }
   window.addEventListener('resize', resize);
   resize();
@@ -899,9 +1076,9 @@
     });
   }
 
-  // 마우스/터치 바람 인터랙션 (배경 화폭 흔들림 없음)
+  // 마우스/터치 바람 + 개별 꽃송이 독립 호버 인터랙션 (히어로 전체 영역 감지)
   let lastTrail = 0;
-  canvas.addEventListener('pointermove', (e) => {
+  heroEl.addEventListener('pointermove', (e) => {
     const rect = canvas.getBoundingClientRect();
     const nx = e.clientX - rect.left;
     const ny = e.clientY - rect.top;
@@ -911,6 +1088,39 @@
     pointer.y = ny;
     pointer.active = true;
 
+    const { u, v } = screenToImgUV(nx, ny);
+    let anyBloomHover = false;
+
+    for (let i = 0; i < BLOOMS.length; i++) {
+      const b = BLOOMS[i];
+      const dist = Math.hypot((u - b.u) / (b.rx * 1.25), (v - b.v) / (b.ry * 1.25));
+      const inB = dist < 1.0;
+      if (inB && running) {
+        anyBloomHover = true;
+        b.target = 1.0 - dist * 0.25;
+        if (!b.wasIn) {
+          b.vel += (u < b.u ? 0.0085 : -0.0085);
+        }
+        b.vel += Math.max(-0.008, Math.min(0.008, pointer.vx * 0.00045));
+      } else {
+        b.target = 0;
+      }
+      b.wasIn = inB;
+    }
+
+    if (anyBloomHover && running) {
+      const now = performance.now();
+      if (now - lastBloomPetal > 420 && petals.length < 34) {
+        const p = spawnPetal(false);
+        p.x = nx + (Math.random() - 0.5) * 32;
+        p.y = ny + (Math.random() - 0.5) * 18;
+        p.vx = (Math.random() - 0.5) * 1.1;
+        p.vy = 0.5 + Math.random() * 0.5;
+        petals.push(p);
+        lastBloomPetal = now;
+      }
+    }
+
     const now = performance.now();
     if (running && now - lastTrail > 90) {
       addInkDrop(nx, ny, 38);
@@ -918,8 +1128,9 @@
     }
   });
 
-  canvas.addEventListener('pointerleave', () => {
+  heroEl.addEventListener('pointerleave', () => {
     pointer.active = false;
+    BLOOMS.forEach((b) => { b.target = 0; b.wasIn = false; });
   });
 
   canvas.addEventListener('click', (e) => {
@@ -927,6 +1138,15 @@
     const cx = e.clientX - rect.left;
     const cy = e.clientY - rect.top;
     addInkDrop(cx, cy, 130);
+
+    const { u, v } = screenToImgUV(cx, cy);
+    BLOOMS.forEach((b) => {
+      const d = Math.hypot((u - b.u) / (b.rx * 1.6), (v - b.v) / (b.ry * 1.6));
+      if (d < 1.0) {
+        b.vel += (u < b.u ? 0.012 : -0.012) * (1.1 - d * 0.5);
+      }
+    });
+
     // 클릭 지점 주변 꽃잎 흩날리기
     petals.forEach((p) => {
       const dx = p.x - cx;
@@ -942,7 +1162,12 @@
   toggleBtn.addEventListener('click', () => {
     running = !running;
     toggleBtn.textContent = running ? '정지' : '재생';
-    if (running) requestAnimationFrame(loop);
+    if (!running) {
+      BLOOMS.forEach((b) => { b.pos = 0; b.vel = 0; b.energy = 0; b.target = 0; });
+      if (cutoutsReady) drawOrchidScene();
+    } else {
+      requestAnimationFrame(loop);
+    }
   });
 
   function drawPetal(p) {
@@ -961,6 +1186,16 @@
   function loop(t) {
     if (!running) return;
     ctx.clearRect(0, 0, width, height);
+
+    // 0. 개별 누끼 꽃송이 스프링 회전 & 2D 캔버스 렌더 (file:// / http:// 100% 동일)
+    for (let i = 0; i < BLOOMS.length; i++) {
+      const b = BLOOMS[i];
+      b.energy += (b.target - b.energy) * 0.12;
+      const breeze = b.energy * Math.sin(t * 0.001 * b.freq + i * 1.4) * 0.022;
+      b.vel = (b.vel + (breeze - b.pos) * 0.065) * 0.90;
+      b.pos = Math.max(-b.amp, Math.min(b.amp, b.pos + b.vel));
+    }
+    if (cutoutsReady) drawOrchidScene();
 
     // 1. 먹물 번짐 렌더
     for (let i = inkDrops.length - 1; i >= 0; i--) {
@@ -1002,6 +1237,11 @@
       p.angle += p.spin;
 
       if (p.y > height + 30 || p.x < -40 || p.x > width + 40) {
+        if (petals.length > PETAL_COUNT) {
+          petals.splice(i, 1);
+          i--;
+          continue;
+        }
         petals[i] = spawnPetal(false);
       }
       drawPetal(p);
