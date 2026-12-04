@@ -312,9 +312,13 @@ td.money input { text-align: right; }
           <label for="ord-phone">연락처</label>
           <input class="input" id="ord-phone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
         </div>
-        <div class="field full">
-          <label for="ord-pickup">픽업 시간</label>
-          <select class="input" id="ord-pickup"></select>
+        <div class="field">
+          <label for="ord-date">픽업 날짜</label>
+          <input class="input" id="ord-date" type="date">
+        </div>
+        <div class="field">
+          <label for="ord-time">픽업 시간</label>
+          <select class="input" id="ord-time"></select>
         </div>
         <div class="field full">
           <label for="ord-memo">요청 사항 (선택)</label>
@@ -1328,32 +1332,69 @@ $('#ai-form').addEventListener('submit', e => {
   renderRecs(recommend($('#ai-occ').value, $('#ai-mood').value, +budget.value));
 });
 
-function pickupOptions() {
-  const now = new Date(), opts = [];
-  const fmt = (d, day) => `${day} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-  // 영업시간 10:00~20:00 (예시). 지금부터 1시간 뒤부터 고를 수 있어요.
-  let first = new Date(now.getTime() + 60 * 60000); first.setMinutes(first.getMinutes() < 30 ? 30 : 60, 0, 0);
-  const open = new Date(now); open.setHours(10, 0, 0, 0);
-  if (first < open) first = open;
-  for (let d = new Date(first), i = 0; i < 6 && d.getDate() === now.getDate() && (d.getHours() < 20 || (d.getHours() === 20 && d.getMinutes() === 0)); i++, d = new Date(d.getTime() + 60 * 60000)) opts.push(fmt(d, '오늘'));
-  [11, 14, 17].forEach(h => { const d = new Date(now); d.setDate(d.getDate() + 1); d.setHours(h, 0, 0, 0); opts.push(fmt(d, '내일')); });
-  $('#ord-pickup').innerHTML = opts.map(o => `<option>${o}</option>`).join('');
+function localIsoDate(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
+
+function renderTimeSlots(dateStr) {
+  const now = new Date();
+  const todayStr = localIsoDate(now);
+  const isToday = dateStr === todayStr;
+  const minMinutes = now.getHours() * 60 + now.getMinutes() + 60;
+  const slots = [];
+  for (let m = 10 * 60; m <= 20 * 60; m += 30) {
+    if (isToday && m < minMinutes) continue;
+    const hh = String(Math.floor(m / 60)).padStart(2, '0');
+    const mm = String(m % 60).padStart(2, '0');
+    slots.push(`${hh}:${mm}`);
+  }
+  const timeEl = $('#ord-time');
+  if (!slots.length) {
+    timeEl.innerHTML = '<option value="">오늘 마감 (다른 날짜를 선택해 주세요)</option>';
+    return false;
+  }
+  timeEl.innerHTML = slots.map(s => `<option value="${s}">${s}</option>`).join('');
+  return true;
+}
+
+function pickupOptions() {
+  const dateEl = $('#ord-date');
+  const now = new Date();
+  const todayStr = localIsoDate(now);
+  dateEl.min = todayStr;
+  if (!renderTimeSlots(todayStr)) {
+    const tmr = new Date(now);
+    tmr.setDate(tmr.getDate() + 1);
+    dateEl.value = localIsoDate(tmr);
+    renderTimeSlots(dateEl.value);
+  } else {
+    dateEl.value = todayStr;
+  }
+}
+
+$('#ord-date').addEventListener('change', e => {
+  renderTimeSlots(e.target.value);
+});
 
 $('#order-form').addEventListener('submit', e => {
   e.preventDefault();
   const msg = $('#form-msg');
   const t = cartTotals();
   const name = $('#ord-name').value.trim(), phone = $('#ord-phone').value.trim();
+  const dateVal = $('#ord-date').value, timeVal = $('#ord-time').value;
   msg.dataset.sticky = '1';
   if (t.stems < 3) { msg.textContent = '3송이 이상 담아 주세요.'; return; }
   if (!name) { msg.textContent = '주문자 이름을 적어 주세요.'; $('#ord-name').focus(); return; }
   if (!/^[0-9\-\s+]{9,}$/.test(phone)) { msg.textContent = '연락처를 숫자로 적어 주세요. 예: 010-1234-5678'; $('#ord-phone').focus(); return; }
+  if (!dateVal || !timeVal) { msg.textContent = '픽업 날짜와 시간을 선택해 주세요.'; $('#ord-date').focus(); return; }
   const short = t.items.find(i => { const f = state.flowers.find(x => x.id === i.id); return !f || f.stock < i.count; });
   if (short) { msg.textContent = `${label(short)} 재고가 부족해요. 송이 수를 줄여 주세요.`; return; }
   msg.textContent = ''; delete msg.dataset.sticky;
+  const [y, m, d] = dateVal.split('-').map(Number);
+  const wday = ['일', '월', '화', '수', '목', '금', '토'][new Date(y, m - 1, d).getDay()];
+  const pickupStr = `${dateVal} (${wday}) ${timeVal}`;
   state.seq = (state.seq || 1001) + 1;
-  const order = { id: 'A-' + state.seq, createdAt: new Date().toISOString(), name, phone, pickup: $('#ord-pickup').value, memo: $('#ord-memo').value.trim(), wrap: state.wrap, card: !!state.card, items: t.items, flowerTotal: t.flowerTotal, wrapFee: t.fee, total: t.total, status: 'new' };
+  const order = { id: 'A-' + state.seq, createdAt: new Date().toISOString(), name, phone, pickup: pickupStr, memo: $('#ord-memo').value.trim(), wrap: state.wrap, card: !!state.card, items: t.items, flowerTotal: t.flowerTotal, wrapFee: t.fee, total: t.total, status: 'new' };
   t.items.forEach(i => { const f = state.flowers.find(x => x.id === i.id); if (f) f.stock -= i.count; });
   state.orders.push(order); state.cart = {};
   save(); renderMake();
