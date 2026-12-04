@@ -1259,7 +1259,7 @@ document.addEventListener('click', e => {
     state.flowers = state.flowers.filter(f => f.id !== id); delete state.cart[id];
     save(); renderLedger(); toast('목록에서 뺐어요.');
   } else if (act === 'reset') {
-    if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = '한 번 더 누르면 되돌려요'; setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.textContent = '예시 데이터로 되돌리기'; } }, 3000); return; }
+    if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = '한 번 더 누르면 되돌려요'; setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.textContent = '기본 목록으로 되돌리기'; } }, 3000); return; }
     state = freshState(); save(); b.dataset.armed = ''; b.textContent = '기본 목록으로 되돌리기'; renderSeller(); toast('기본 목록으로 되돌렸어요.');
   }
 });
