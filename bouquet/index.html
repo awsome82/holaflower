@@ -172,6 +172,15 @@ input[type="range"] { width: 100%; accent-color: var(--amber); }
 
 /* ---------- 사장님 화면 ---------- */
 .seller { padding-block: 24px 48px; display: grid; gap: 28px; }
+.gate { padding-block: 56px 72px; display: grid; place-items: center; }
+.gate-box { width: min(380px, 100%); display: grid; gap: 14px; }
+.gate-box h2 { margin: 0; font-family: var(--serif); font-size: 22px; }
+.gate-err { color: #d9534f; font-size: 13px; min-height: 1em; }
+.owner-bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; font-size: 14px; color: var(--fg-dim); }
+.owner-bar .grow { flex: 1 1 auto; }
+.owner-warn { color: #d9534f; }
+.pw-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.pw-form .field { width: 170px; }
 .stats { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--fg-dim); }
 .stats b { color: var(--fg); font-family: var(--serif); font-size: 18px; margin-left: 4px; }
 .ledger-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 12px; }
@@ -246,7 +255,7 @@ td.money input { text-align: right; }
 <header class="top">
   <div class="wrap top-in">
     <div class="brand"><b>꽃마을에 <em>난향가득</em></b><span>꽃다발 공방</span></div>
-    <nav class="tabs" aria-label="화면 선택">
+    <nav class="tabs" id="tabs" aria-label="화면 선택" hidden>
       <a href="#make" id="tab-make">꽃다발 만들기</a>
       <a href="#seller" id="tab-seller">사장님 화면</a>
     </nav>
@@ -357,8 +366,35 @@ td.money input { text-align: right; }
     </div>
   </div>
 
+  <!-- 사장님 전용: 비밀번호 확인 -->
+  <div id="view-gate" class="wrap gate" hidden>
+    <form class="gate-box card card-pad" id="gate-form" autocomplete="off">
+      <h2>사장님 전용</h2>
+      <p class="hint" style="margin:0">비밀번호를 입력하면 사입·주문 화면이 열려요.</p>
+      <div class="field">
+        <label for="gate-pw">비밀번호</label>
+        <input class="input" id="gate-pw" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="gate-err" id="gate-err" role="alert"></div>
+      <button class="btn btn-primary full" type="submit" id="gate-btn">열기</button>
+      <a class="hint" href="#make">손님 화면으로 돌아가기</a>
+    </form>
+  </div>
+
   <!-- 사장님 화면 -->
   <div id="view-seller" class="wrap seller" hidden>
+    <section class="card card-pad" aria-label="사장님 모드">
+      <div class="owner-bar">
+        <span class="grow">사장님 모드 · 이 탭을 닫거나 잠그면 다시 비밀번호를 물어요. <span class="owner-warn" id="pw-warn" hidden>기본 비밀번호 그대로예요. 바꿔 주세요.</span></span>
+        <button class="btn btn-small" type="button" data-act="pw-toggle">비밀번호 바꾸기</button>
+        <button class="btn btn-small" type="button" data-act="lock">잠그기</button>
+      </div>
+      <form class="pw-form" id="pw-form" hidden style="margin-top:14px" autocomplete="off">
+        <div class="field"><label for="pw-new">새 비밀번호 (4자 이상)</label><input class="input" id="pw-new" type="password" autocomplete="new-password" minlength="4" required></div>
+        <div class="field"><label for="pw-new2">한 번 더</label><input class="input" id="pw-new2" type="password" autocomplete="new-password" minlength="4" required></div>
+        <button class="btn btn-small btn-primary" type="submit">저장</button>
+      </form>
+    </section>
     <section aria-labelledby="ledger-title">
       <div class="sec-title">
         <h2 id="ledger-title">오늘의 사입</h2>
@@ -609,6 +645,7 @@ async function preload() {
   const daisyFiles = ['daisy-1', 'daisy-2', 'daisy-3', 'daisy-4', 'daisy-5'];
   const wrapFiles = [];
   Object.values(WRAPS).forEach(w => [...(w.tex || []), ...(w.tex2 || [])].forEach(f => wrapFiles.push(f)));
+  Object.keys(WRAPS).forEach(k => wrapFiles.push('ribbon-' + k));
   await Promise.all([...files, ...daisyFiles, ...wrapFiles].map(f => loadImg(PHOTO_BASE + f + '.webp').then(i => { IMG[f] = i; })));
   makeDaisy(daisyFiles.map(f => IMG[f]));
   const customs = state.flowers.filter(f => f.photo === 'custom' && f.photoData);
@@ -616,8 +653,15 @@ async function preload() {
 }
 
 /* ================= 꽃다발 합성 (캔버스) ================= */
-function drawRibbon(ctx, x, y, color, scale) {
+function drawRibbon(ctx, x, y, color, scale, img) {
   const k = scale || 1;
+  if (img) {
+    // 실제 새틴 리본 사진: 매듭(가로 50%, 세로 31%)을 목 위치에 맞춤
+    const w = 70 * k, h = w * img.height / img.width;
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.32)'; ctx.shadowBlur = 7; ctx.shadowOffsetY = 3;
+    ctx.drawImage(img, x - w * .5, y - h * .31, w, h);
+    ctx.restore(); return;
+  }
   ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.translate(-x, -y);
   const dark = shade(color, -.2), light = shade(color, .5);
   const satin = (x0, x1) => { const g = ctx.createLinearGradient(x0, y - 12, x1, y + 12); g.addColorStop(0, dark); g.addColorStop(.45, light); g.addColorStop(.6, color); g.addColorStop(1, dark); return g; };
@@ -861,7 +905,7 @@ function drawBouquet(canvas, items, wrapKey, card) {
     frontSheet(ctx, W, 0, 1, N, R, rng, .7, R * .12, true);
     frontSheet(ctx, W, 0, -1, N, R, rng, .66, R * .15, true);
   }
-  drawRibbon(ctx, 0, N[1], W.ribbon, sheer ? 1.8 : 1.3);
+  drawRibbon(ctx, 0, N[1], W.ribbon, sheer ? 1.65 : 1.3, IMG['ribbon-' + (WRAPS[wrapKey] ? wrapKey : 'kraft')]);
 }
 let bqSeq = 0;
 const bqJobs = new Map();
@@ -1010,7 +1054,7 @@ function renderShelf() {
     }).join('');
     return `<div class="group"><h3>${CATS[cat]} <span>${CAT_HINT[cat]}</span></h3><div class="flowers">${cards}</div></div>`;
   }).join('');
-  $('#shelf').innerHTML = groups || '<div class="empty">오늘 등록된 꽃이 없어요. 사장님 화면에서 사입한 꽃을 입력해 주세요.</div>';
+  $('#shelf').innerHTML = groups || '<div class="empty">오늘 준비된 꽃이 없어요. 꽃이 들어오면 여기에 보여요.</div>';
 }
 function renderSide() {
   const t = cartTotals();
@@ -1112,16 +1156,40 @@ function renderOrders() {
 }
 function renderSeller() { $('#markup').value = state.markup ?? 2.5; renderLedger(); renderOrders(); }
 
+/* ================= 사장님 잠금 =================
+   손님 화면에는 사장님 메뉴가 없고, #seller 주소로 들어와 비밀번호를 맞혀야 열립니다.
+   정적 사이트라 브라우저 안에서만 확인하는 가림막이에요. 진짜 보안은 서버 로그인이 필요합니다. */
+const PW_KEY = 'holaflower-bouquet-pw', UNLOCK_KEY = 'holaflower-bouquet-unlock', PW_SALT = 'holaflower-bouquet:';
+const PW_DEFAULT = '851ec5f0e9d0d8a2f951e745b1b1511974ab1745a8f170aee1cdfb9d3695ece5';
+let unlockedMem = false;
+async function pwDigest(pw) {
+  if (!window.crypto || !crypto.subtle) throw new Error('no-subtle');
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(PW_SALT + pw));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function pwHash() { try { return localStorage.getItem(PW_KEY) || PW_DEFAULT; } catch (e) { return PW_DEFAULT; } }
+function isUnlocked() {
+  try { return sessionStorage.getItem(UNLOCK_KEY) === pwHash(); } catch (e) { return unlockedMem; }
+}
+function setUnlocked(on) {
+  unlockedMem = on;
+  try { if (on) sessionStorage.setItem(UNLOCK_KEY, pwHash()); else sessionStorage.removeItem(UNLOCK_KEY); } catch (e) { /* 메모리로만 기억 */ }
+}
+
 /* ================= 화면 전환 ================= */
 let ready = false;
 function route() {
   if (!ready) return;
-  const seller = location.hash === '#seller';
-  $('#view-make').hidden = seller;
+  const want = location.hash === '#seller', open = isUnlocked(), seller = want && open;
+  $('#view-make').hidden = want;
+  $('#view-gate').hidden = !want || open;
   $('#view-seller').hidden = !seller;
-  $('#tab-make').setAttribute('aria-current', seller ? 'false' : 'page');
+  $('#tabs').hidden = !open;
+  $('#tab-make').setAttribute('aria-current', want ? 'false' : 'page');
   $('#tab-seller').setAttribute('aria-current', seller ? 'page' : 'false');
-  if (seller) renderSeller(); else { renderMake(); if (lastRecs.length) renderRecs(lastRecs); }
+  if (seller) { $('#pw-warn').hidden = pwHash() !== PW_DEFAULT; renderSeller(); }
+  else if (want) { $('#gate-err').textContent = ''; $('#gate-pw').value = ''; setTimeout(() => $('#gate-pw').focus(), 0); }
+  else { renderMake(); if (lastRecs.length) renderRecs(lastRecs); }
 }
 window.addEventListener('hashchange', route);
 
@@ -1173,8 +1241,10 @@ document.addEventListener('click', e => {
     setTimeout(() => $('#ord-name').focus({ preventScroll: true }), 400);
   } else if (act === 'to-bill') {
     $('#bill').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  } else if (act === 'goto-seller') {
-    location.hash = '#seller';
+  } else if (act === 'lock') {
+    setUnlocked(false); location.hash = '#make';
+  } else if (act === 'pw-toggle') {
+    const f = $('#pw-form'); f.hidden = !f.hidden; if (!f.hidden) $('#pw-new').focus();
   } else if (act === 'status') {
     const o = state.orders.find(x => x.id === b.dataset.o); if (!o) return;
     const next = b.dataset.s;
@@ -1236,6 +1306,31 @@ $('#card-toggle').addEventListener('change', e => { state.card = e.target.checke
 
 const budget = $('#ai-budget');
 budget.addEventListener('input', () => { $('#ai-budget-out').textContent = won(+budget.value); });
+$('#gate-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('#gate-btn'), err = $('#gate-err');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  try {
+    if (await pwDigest($('#gate-pw').value) === pwHash()) { setUnlocked(true); err.textContent = ''; route(); btn.disabled = false; return; }
+    err.textContent = '비밀번호가 맞지 않아요.';
+  } catch (x) { err.textContent = '이 브라우저에서는 잠금을 열 수 없어요. 최신 브라우저에서 https 주소로 열어 주세요.'; }
+  $('#gate-pw').select();
+  setTimeout(() => { btn.disabled = false; }, 1200);
+});
+$('#pw-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const a = $('#pw-new').value, b = $('#pw-new2').value;
+  if (a.length < 4) { toast('비밀번호는 4자 이상으로 정해 주세요.'); return; }
+  if (a !== b) { toast('두 칸의 비밀번호가 달라요.'); return; }
+  try {
+    const h = await pwDigest(a);
+    localStorage.setItem(PW_KEY, h);
+    setUnlocked(true);
+    $('#pw-form').reset(); $('#pw-form').hidden = true; $('#pw-warn').hidden = true;
+    toast('비밀번호를 바꿨어요. 이 브라우저에서만 적용돼요.');
+  } catch (x) { toast('비밀번호를 저장하지 못했어요.'); }
+});
 $('#ai-form').addEventListener('submit', e => {
   e.preventDefault();
   renderRecs(recommend($('#ai-occ').value, $('#ai-mood').value, +budget.value));
@@ -1271,7 +1366,7 @@ $('#order-form').addEventListener('submit', e => {
   state.orders.push(order); state.cart = {};
   save(); renderMake();
   $('#ord-memo').value = '';
-  $('#done').innerHTML = `<div class="done-box"><b>주문을 보냈어요. 주문번호 ${esc(order.id)}</b><span class="hint">사장님이 확인하면 연락드려요. 프로토타입이라 주문은 이 브라우저의 사장님 화면에만 들어가요.</span><button class="btn btn-small" type="button" data-act="goto-seller">사장님 화면에서 확인하기</button></div>`;
+  $('#done').innerHTML = `<div class="done-box"><b>주문을 보냈어요. 주문번호 ${esc(order.id)}</b><span class="hint">사장님이 확인하면 연락드려요.</span></div>`;
   toast(`주문 ${order.id}을 보냈어요.`);
 });
 
