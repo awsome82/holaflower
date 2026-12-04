@@ -1376,9 +1376,11 @@ $('#ord-date').addEventListener('change', e => {
   renderTimeSlots(e.target.value);
 });
 
-$('#order-form').addEventListener('submit', e => {
+const ORDER_EMAIL = 'holaflowerkorea@gmail.com';
+
+$('#order-form').addEventListener('submit', async e => {
   e.preventDefault();
-  const msg = $('#form-msg');
+  const msg = $('#form-msg'), btn = $('#order-btn');
   const t = cartTotals();
   const name = $('#ord-name').value.trim(), phone = $('#ord-phone').value.trim();
   const dateVal = $('#ord-date').value, timeVal = $('#ord-time').value;
@@ -1395,12 +1397,65 @@ $('#order-form').addEventListener('submit', e => {
   const pickupStr = `${dateVal} (${wday}) ${timeVal}`;
   state.seq = (state.seq || 1001) + 1;
   const order = { id: 'A-' + state.seq, createdAt: new Date().toISOString(), name, phone, pickup: pickupStr, memo: $('#ord-memo').value.trim(), wrap: state.wrap, card: !!state.card, items: t.items, flowerTotal: t.flowerTotal, wrapFee: t.fee, total: t.total, status: 'new' };
+
+  const itemsText = order.items.map(i => `${label(i)} ${i.count}송이`).join(', ');
+  const wrapText = `${WRAPS[order.wrap]?.label || order.wrap}${order.card ? ' + 메시지 카드(무료)' : ''}`;
+  const mailSubject = `[꽃마을에 난향가득] 새 꽃다발 주문 (${order.id} · ${order.name})`;
+  const mailBody = [
+    `주문번호: ${order.id}`,
+    `주문자: ${order.name}`,
+    `연락처: ${order.phone}`,
+    `픽업일시: ${order.pickup}`,
+    `꽃 구성 (${t.stems}송이): ${itemsText}`,
+    `포장: ${wrapText}`,
+    `총액: ${won(order.total)} (꽃 ${won(order.flowerTotal)} + 포장 ${won(order.wrapFee)})`,
+    `요청사항: ${order.memo || '없음'}`
+  ].join('\n');
+  const mailtoHref = `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+
+  btn.disabled = true;
+  const origText = btn.textContent;
+  btn.textContent = '주문서를 보내는 중…';
+
+  let emailSent = false;
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${ORDER_EMAIL}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        주문번호: order.id,
+        주문자: order.name,
+        연락처: order.phone,
+        픽업일시: order.pickup,
+        꽃구성: `${itemsText} (총 ${t.stems}송이)`,
+        포장: wrapText,
+        총액: `${won(order.total)} (꽃 ${won(order.flowerTotal)} + 포장 ${won(order.wrapFee)})`,
+        요청사항: order.memo || '없음',
+        _subject: mailSubject,
+        _template: 'table',
+        _captcha: 'false'
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    emailSent = res.ok && (data.success === true || data.success === 'true');
+  } catch (_) {
+    emailSent = false;
+  }
+
   t.items.forEach(i => { const f = state.flowers.find(x => x.id === i.id); if (f) f.stock -= i.count; });
   state.orders.push(order); state.cart = {};
   save(); renderMake();
   $('#ord-memo').value = '';
-  $('#done').innerHTML = `<div class="done-box"><b>주문을 보냈어요. 주문번호 ${esc(order.id)}</b><span class="hint">사장님이 확인하면 연락드려요.</span></div>`;
-  toast(`주문 ${order.id}을 보냈어요.`);
+  btn.disabled = false;
+  btn.textContent = origText;
+
+  if (emailSent) {
+    $('#done').innerHTML = `<div class="done-box"><b>주문을 이메일로 보냈어요. 주문번호 ${esc(order.id)}</b><span class="hint">사장님이 확인하면 연락드려요.</span></div>`;
+    toast(`주문 ${order.id}을 이메일로 보냈어요.`);
+  } else {
+    $('#done').innerHTML = `<div class="done-box"><b>주문서가 저장되었어요. 주문번호 ${esc(order.id)}</b><span class="hint">자동 메일 전송이 지연될 경우 아래 버튼으로 메일 앱에서 바로 보내실 수 있어요.</span><a class="btn btn-small btn-primary" href="${mailtoHref}">메일 앱으로 주문서 보내기</a></div>`;
+    toast(`주문 ${order.id}이 저장되었어요.`);
+  }
 });
 
 /* ================= 시작 ================= */
